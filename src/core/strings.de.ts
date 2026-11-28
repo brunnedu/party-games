@@ -132,6 +132,9 @@ export const t = {
     guess_incomplete: 'Wählt zuerst alle drei Zahlen.',
     decodo_invalid_word: 'Gib vier Wörter ein, je höchstens 40 Zeichen lang.',
     repeated_word: 'Nenne jedes Wort nur einmal.',
+    zaeh_deck_not_selected: 'Diese Frage gehört nicht zur gewählten Auswahl.',
+    zaeh_question_too_long: 'Die Frage darf höchstens 200 Zeichen lang sein.',
+    zaeh_reveal_started: 'Das geht nicht mehr, es wird schon aufgedeckt.',
     unknown: 'Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es nochmal.',
   },
 }

@@ -23,6 +23,7 @@ I built it in my free time, with the help of [Claude Code](https://claude.com/cl
 | Game | Players | The idea |
 |---|---|---|
 | **Wavelength** | 2–10 | Guess where a clue falls between two opposites, together or against each other |
+| **Eis bis Zäh** | 3–10 | Answer to match your secret number, so the captain can put everyone in order |
 | **Just One** | 3–10 | Give one-word clues to help one player guess, but matching clues cancel out |
 | **Dito!** | 3–10 | Write what the others write too, because only shared answers score |
 | **Der wahre Walter** | 3–10 | Fake your friend's answer so well that the others fall for it |
@@ -71,6 +72,31 @@ React, TypeScript, Supabase and GitHub Pages.
   players can join between rounds.
 - If the clue-giver leaves, the round is replaced. The game ends below 2 players, or below 3 in a
   competitive game.
+
+</details>
+
+<details>
+<summary><b>Eis bis Zäh</b></summary>
+
+- 3–10 players. The host sets the seating order in the lobby and picks the questions: classic, 18+
+  or both (also between rounds). There are 150 of each.
+- Everyone can browse the questions at any time, draw a random one and keep favourites on their own
+  phone. Played ones are marked.
+- **Captain:** between rounds, anyone can pick a question and become captain; the first tap wins.
+  "Eigene Frage" works for your own, typed or read aloud. Everyone, the captain included, then gets
+  a different secret number from 1 to 10.
+- **Answers:** the captain starts, then the others in seating order. Each answer matches its number
+  on the question's scale. Say it, act it out or type it; speaking needs no tap. Don't name or hint
+  at your number. Typed answers can be corrected until the first reveal.
+- **Reveal:** the captain reveals the numbers one at a time, aiming from lowest to highest. Each one
+  adds a unicorn, or a poop if it is lower than the one just before.
+- There is no fixed end. The app adds up unicorns and poops, and the host can finish at any time.
+- The captain can cancel a round until the first reveal, the host at any time. It doesn't count.
+- New players can join between rounds. If the captain leaves, the round is cancelled. Below 3
+  players the game ends.
+
+Inspired by Top Ten by Aurélien Picolet (published by Cocktail Games). Questions and artwork here
+are our own.
 
 </details>
 

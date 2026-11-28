@@ -1,6 +1,7 @@
 import type { GameDefinition } from '../core/game'
 import { decodo } from './decodo'
 import { dito } from './dito'
+import { eisBisZaeh } from './eis-bis-zaeh'
 import { extremeActivity } from './extreme-activity'
 import { imposter } from './imposter'
 import { justOne } from './just-one'
@@ -10,7 +11,7 @@ import { wavelength } from './wavelength'
 
 /** The sections of the start screen, in the order they are shown. */
 export const GAME_GROUPS = [
-  { id: 'warmUp', games: [wavelength, justOne, dito] },
+  { id: 'warmUp', games: [wavelength, eisBisZaeh, justOne, dito] },
   { id: 'bluff', games: [walter, liarsDice, imposter] },
   { id: 'teams', games: [extremeActivity, decodo] },
 ] as const
