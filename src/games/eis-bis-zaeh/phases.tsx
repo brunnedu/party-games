@@ -9,6 +9,7 @@ import { useHold } from '../../core/ui/useHold'
 import type { HistoryRound, Reveal, Snapshot, StepActions } from './api'
 import { DeckPicker } from './DeckPicker'
 import type { DeckChoice } from './questions'
+import { RevealButton } from './RevealButton'
 import { s } from './strings.de'
 
 export interface PhaseProps {
@@ -168,21 +169,18 @@ export function Round(props: PhaseProps) {
                   <strong className="zaeh-revealed">{revealed.number}</strong>
                 ) : (
                   isCaptain && (
-                    <button
-                      type="button"
-                      className="zaeh-reveal"
+                    <RevealButton
+                      label={`${s.reveal}: ${nameOf(id)}`}
                       disabled={busy}
-                      aria-label={`${s.reveal}: ${nameOf(id)}`}
-                      onClick={() => {
+                      onHeld={() => run(() => actions.reveal(id, game.reveals.length))}
+                      onActivate={() => {
                         // Fixed now, so that the confirmed tap can't count twice.
                         const position = game.reveals.length
                         confirmThen(s.confirmReveal(nameOf(id), id === userId), () =>
                           actions.reveal(id, position),
                         )
                       }}
-                    >
-                      {s.reveal}
-                    </button>
+                    />
                   )
                 )}
               </li>

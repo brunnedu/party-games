@@ -50,10 +50,11 @@ export const s = {
 
   orderTitle: 'Reihenfolge der Antworten',
   captainStarts:
-    'Du fängst an. Haben alle geantwortet, deckst du von der tiefsten zur höchsten Zahl auf.',
+    'Du fängst an. Haben alle geantwortet, deckst du von der tiefsten zur höchsten Zahl auf. Halte dafür «Aufdecken» gedrückt.',
   playersAnswer: (name: string) => `${name} fängt an, dann geht es der Reihe nach.`,
   captainTag: 'Käpten',
   reveal: 'Aufdecken',
+  holdLonger: 'Halten!',
   confirmReveal: (name: string, self: boolean) => ({
     title: self ? 'Deine Zahl aufdecken?' : `${name} aufdecken?`,
     text: 'Das lässt sich nicht rückgängig machen.',
