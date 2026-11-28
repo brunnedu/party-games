@@ -16,6 +16,9 @@ export const t = {
   joinRoomTitle: (code: string) => `Raum ${code} beitreten`,
 
   scanOrEnter: 'QR-Code scannen oder Raumcode eingeben',
+  rulesTitle: 'So gaht’s',
+  rulesDone: 'Alles klar',
+  close: 'Schliessen',
   shareLink: 'Link teilen',
   copyLink: 'Link kopieren',
   copied: 'Link kopiert!',
