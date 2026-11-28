@@ -3,6 +3,7 @@ import { ActivityGame } from './ActivityGame'
 import { activityApi } from './api'
 import { ActivityLobbySettings } from './LobbySettings'
 import { ExtremeActivityLogo } from './Logo'
+import { rules } from './rules.de'
 import { s } from './strings.de'
 
 export const extremeActivity: GameDefinition = {
@@ -16,6 +17,7 @@ export const extremeActivity: GameDefinition = {
   maxPlayers: 10,
   playersLabel: s.playersLabel,
   rejoin: 'anytime',
+  rules,
   start: activityApi.start,
   LobbySettings: ActivityLobbySettings,
   View: ActivityGame,

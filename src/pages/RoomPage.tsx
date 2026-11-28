@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import {
+  Navigate,
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom'
 import type { GameDefinition } from '../core/game'
 import { roomApi, type RoomSnapshot } from '../core/room/api'
 import { useQuery } from '../core/room/useQuery'
@@ -13,6 +19,7 @@ import { useConfirm } from '../core/ui/ConfirmDialog'
 import { JoinForm } from '../core/ui/JoinForm'
 import { Lobby } from '../core/ui/Lobby'
 import { PasswordForm } from '../core/ui/PasswordForm'
+import { RulesSheet } from '../core/ui/RulesSheet'
 import { useAction } from '../core/ui/useAction'
 import { useWakeLock } from '../core/ui/useWakeLock'
 import { findGame } from '../games/registry'
@@ -118,6 +125,9 @@ function RoomView({
   stale: boolean
 }) {
   const navigate = useNavigate()
+  const location = useLocation()
+  // Open rules are a step in the browser's history, so that "back" closes them.
+  const rulesOpen = Boolean((location.state as { rules?: boolean } | null)?.rules)
   const { busy, error, run } = useAction(refresh)
   // The question depends on whether a game is running.
   const leaveConfirm = useConfirm(room.status)
@@ -165,9 +175,25 @@ function RoomView({
       )}
       {room.status === 'lobby' ? <Lobby game={game} {...props} /> : <game.View {...props} />}
       <ErrorMessage>{error}</ErrorMessage>
-      <button className="link-button leave" onClick={leave} disabled={busy}>
-        {t.leave}
-      </button>
+      <div className="room-footer">
+        <button
+          type="button"
+          className="link-button"
+          aria-haspopup="dialog"
+          onClick={() => navigate(location, { state: { rules: true } })}
+        >
+          {t.rulesTitle}
+        </button>
+        <span className="muted" aria-hidden>
+          ·
+        </span>
+        <button type="button" className="link-button" onClick={leave} disabled={busy}>
+          {t.leave}
+        </button>
+      </div>
+      {rulesOpen && (
+        <RulesSheet rules={game.rules} color={game.color} onClose={() => navigate(-1)} />
+      )}
       {leaveConfirm.dialog}
     </Page>
   )

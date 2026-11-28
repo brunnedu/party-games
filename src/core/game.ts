@@ -16,6 +16,14 @@ export interface GameViewProps {
   refresh: () => Promise<void>
 }
 
+/** The short rules shown in the lobby and during the game. */
+export interface Rules {
+  /** How a round goes, in three steps. */
+  steps: readonly { title: string; text: string }[]
+  /** Details, folded away until tapped. */
+  sections: readonly { title: string; items: readonly string[] }[]
+}
+
 export interface GameDefinition {
   /** Used in URLs and as rooms.game_type; must exist in the game_types table. */
   id: string
@@ -36,6 +44,7 @@ export interface GameDefinition {
    * rooms.open_to_join.
    */
   rejoin?: 'between-rounds' | 'anytime'
+  rules: Rules
   /** Starts the game for a room (host only). */
   start: (roomId: string) => Promise<unknown>
   /** Optional extra card in the lobby, e.g. for settings the host chooses. */

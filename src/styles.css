@@ -183,8 +183,12 @@ button:disabled {
   text-decoration: underline;
 }
 
-.leave {
-  align-self: center;
+.room-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
 }
 
 .tabs {
@@ -479,6 +483,129 @@ li > a.game-card:focus-visible {
   padding: 20px;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+/* ---- Rules sheet --------------------------------------------------------- */
+
+.rules-sheet {
+  width: min(32rem, 100%);
+  max-width: 100%;
+  max-height: 92vh;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: 20px 20px 0 0;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.rules-sheet:focus {
+  outline: none;
+}
+
+.rules-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sheet-up 0.25s ease-out;
+}
+
+/* A fixed color: older Safari doesn't pass CSS variables on to the backdrop. */
+.rules-sheet::backdrop {
+  background: rgb(51 41 28 / 55%);
+}
+
+.rules-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 6px;
+}
+
+.rules-close {
+  min-width: 44px;
+  min-height: 44px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1.3rem;
+}
+
+.rules-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 16px 12px;
+}
+
+.rules-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  counter-reset: step;
+}
+
+.rules-steps li {
+  position: relative;
+  padding-left: 44px;
+  counter-increment: step;
+}
+
+.rules-steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 31px;
+  height: 31px;
+  border: 2px solid var(--text);
+  border-radius: 8px;
+  background: var(--game-color, var(--slot));
+  font: 600 1.5rem/26px var(--font-hand);
+  text-align: center;
+  transform: rotate(-5deg);
+}
+
+.rules-steps strong {
+  display: block;
+}
+
+.rules-body details {
+  flex: none;
+  border-top: 2px dashed var(--border);
+  padding-top: 4px;
+}
+
+.rules-body summary {
+  padding: 8px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.rules-body details ul {
+  margin: 0;
+  padding: 0 0 6px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rules-done {
+  padding: 8px 16px calc(16px + env(safe-area-inset-bottom));
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
 }
 
 @keyframes pop-in {
