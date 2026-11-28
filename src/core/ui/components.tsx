@@ -1,17 +1,28 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { t } from '../strings.de'
-import { Die } from './Die'
+import { ChestIcon } from './ChestLogo'
 
-export function Page({ title, children }: { title?: ReactNode; children: ReactNode }) {
+export function Page({
+  title,
+  home = true,
+  children,
+}: {
+  title?: ReactNode
+  /** The small link to the start screen. The start screen itself shows the big logo instead. */
+  home?: boolean
+  children: ReactNode
+}) {
   return (
     <main className="page">
-      <header className="page-header">
-        <Link to="/" className="home-link" aria-label={t.back}>
-          <Die className="home-die" />
-          {t.appName}
-        </Link>
-      </header>
+      {home && (
+        <header className="page-header">
+          <Link to="/" className="home-link" aria-label={t.back}>
+            <ChestIcon className="home-icon" />
+            {t.appName}
+          </Link>
+        </header>
+      )}
       {title && <h1>{title}</h1>}
       {children}
     </main>

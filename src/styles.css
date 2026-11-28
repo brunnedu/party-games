@@ -280,9 +280,54 @@ li > a.game-card:focus-visible {
   height: 86%;
 }
 
-.home-die {
-  width: 30px;
-  height: 30px;
+.home-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.hub-logo {
+  align-self: center;
+  width: min(100%, 21rem);
+}
+
+.hub-logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The pieces rise out of the chest once, when the start screen opens. */
+.chest-pop {
+  animation: chest-pop 0.6s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+}
+
+@keyframes chest-pop {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+}
+
+.hub-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 2rem;
+}
+
+.hub-group::before,
+.hub-group::after {
+  content: '';
+  flex: 1;
+  border-top: 2px dashed var(--border-strong);
+}
+
+.game-card h3 {
+  margin-block: 0;
+  font-family: var(--font-hand);
+  font-weight: 600;
+  font-size: 1.75rem;
+  line-height: 1.1;
 }
 
 .landing-art svg {
@@ -295,19 +340,6 @@ li > a.game-card:focus-visible {
   height: 3rem;
   margin-right: 8px;
   vertical-align: -0.6rem;
-}
-
-.game-card.upcoming {
-  background: transparent;
-  border: 2px dashed var(--border-strong);
-  box-shadow: none;
-}
-
-.upcoming .game-art {
-  background: transparent;
-  border: 0;
-  font-family: var(--font-hand);
-  color: var(--muted);
 }
 
 .landing-art {

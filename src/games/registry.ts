@@ -8,16 +8,16 @@ import { liarsDice } from './liars-dice'
 import { walter } from './walter'
 import { wavelength } from './wavelength'
 
-export const GAMES: readonly GameDefinition[] = [
-  justOne,
-  imposter,
-  wavelength,
-  walter,
-  liarsDice,
-  extremeActivity,
-  dito,
-  decodo,
-]
+/** The sections of the start screen, in the order they are shown. */
+export const GAME_GROUPS = [
+  { id: 'warmUp', games: [wavelength, justOne, dito] },
+  { id: 'bluff', games: [walter, liarsDice, imposter] },
+  { id: 'teams', games: [extremeActivity, decodo] },
+] as const
+
+export const GAMES: readonly GameDefinition[] = GAME_GROUPS.flatMap(
+  (group): readonly GameDefinition[] => group.games,
+)
 
 export function findGame(id: string | undefined) {
   return GAMES.find((g) => g.id === id)

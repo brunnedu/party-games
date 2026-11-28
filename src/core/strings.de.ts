@@ -1,11 +1,11 @@
 // All shared UI text. Swiss spelling: "ss" instead of the sharp s.
 export const t = {
-  appName: 'Party Games',
-  tagline: 'Spielt zusammen, jeder mit dem eigenen Handy.',
+  appName: 'Spielchiste',
+  tagline: 'Handy füre, jetzt wird gspielt.',
+  groups: { warmUp: 'Zum Warmwerde', bluff: 'Zum Bluffe', teams: 'Für Teams' },
   players: (min: number, max: number) => `${min}–${max} Personen`,
   loading: 'Laden …',
   back: 'Zur Übersicht',
-  moreGames: 'Weitere Spiele folgen',
 
   createGame: 'Spiel erstellen',
   joinGame: 'Spiel beitreten',
