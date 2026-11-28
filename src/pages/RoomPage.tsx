@@ -14,6 +14,7 @@ import { JoinForm } from '../core/ui/JoinForm'
 import { Lobby } from '../core/ui/Lobby'
 import { PasswordForm } from '../core/ui/PasswordForm'
 import { useAction } from '../core/ui/useAction'
+import { useWakeLock } from '../core/ui/useWakeLock'
 import { findGame } from '../games/registry'
 
 export function RoomPage() {
@@ -123,6 +124,8 @@ function RoomView({
   const host = players.find((p) => p.user_id === room.host_id)
   const hostOffline = host && online && room.host_id !== userId && !online.has(room.host_id)
   const props = { room, players, userId, online, refresh }
+  // People talk more than they tap, so phones would lock in the middle of a game.
+  useWakeLock(room.status !== 'finished')
 
   function leave() {
     const question =

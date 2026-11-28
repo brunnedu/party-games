@@ -10,7 +10,6 @@ import { PlayerList } from '../../core/ui/PlayerList'
 import { useAction } from '../../core/ui/useAction'
 import { activityApi, turnActions } from './api'
 import { Result, Spectator } from './Board'
-import { useWakeLock } from './device'
 import { GamePhone } from './GamePhone'
 import { PhoneChoice } from './Settings'
 import { s } from './strings.de'
@@ -25,10 +24,7 @@ export function ActivityGame({ room, players, userId, online, refresh }: GameVie
     await Promise.all([refresh(), query.refresh()])
   })
   const snapshot = query.data
-  const phase = snapshot?.game.phase
   const isPhone = snapshot?.phone_id === userId
-  const inTurns = phase !== undefined && phase !== 'writing' && phase !== 'game_over'
-  useWakeLock(isPhone && inTurns)
   // Kicking and aborting stay valid across rounds, but not past the end.
   const hostConfirm = useConfirm(String(snapshot?.game.phase === 'game_over'))
 

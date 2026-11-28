@@ -21,6 +21,16 @@ export function Invite({ room }: { room: Room }) {
   if (query.data === undefined && !query.error) return <p className="muted">{t.loading}</p>
   const link = joinLink(room.code, query.data)
 
+  // Opens the phone's share menu, where the browser has one.
+  async function share() {
+    try {
+      await navigator.share({ title: t.appName, url: link })
+    } catch (e) {
+      // Closing the menu is no error. If sharing fails otherwise, copy instead.
+      if (!(e instanceof DOMException && e.name === 'AbortError')) await copy()
+    }
+  }
+
   async function copy() {
     try {
       await navigator.clipboard.writeText(link)
@@ -35,6 +45,11 @@ export function Invite({ room }: { room: Room }) {
       <div className="qr">
         <QRCodeSVG value={link} size={200} marginSize={2} />
       </div>
+      {typeof navigator.share === 'function' && (
+        <button type="button" className="button secondary" onClick={share}>
+          {t.shareLink}
+        </button>
+      )}
       <button type="button" className="button secondary" onClick={copy}>
         {copied === link ? t.copied : t.copyLink}
       </button>
