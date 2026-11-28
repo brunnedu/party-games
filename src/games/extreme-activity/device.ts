@@ -1,6 +1,5 @@
-// What the game phone needs from its device: a countdown, a screen that stays
-// on and an alarm. Wake lock, sound and vibration are optional: where the
-// browser lacks them, the game works without.
+// What the game phone needs from its device: a countdown and an alarm. Sound and
+// vibration are optional: where the browser lacks them, the game works without.
 import { useEffect, useState } from 'react'
 
 /** Milliseconds left until `deadline`, or `frozen` while the clock stands. */
@@ -13,32 +12,6 @@ export function useCountdown(deadline: number, running: boolean, frozen: number)
     return () => clearInterval(timer)
   }, [running, deadline])
   return running ? Math.max(0, deadline - Math.max(now, deadline - 60_000)) : frozen
-}
-
-export function useWakeLock(active: boolean) {
-  useEffect(() => {
-    if (!active || !('wakeLock' in navigator)) return
-    let lock: WakeLockSentinel | undefined
-    let done = false
-    const acquire = async () => {
-      if (document.visibilityState !== 'visible') return
-      try {
-        const next = await navigator.wakeLock.request('screen')
-        if (done) void next.release()
-        else lock = next
-      } catch {
-        // For example on low battery.
-      }
-    }
-    void acquire()
-    // The browser drops the lock whenever the page is hidden.
-    document.addEventListener('visibilitychange', acquire)
-    return () => {
-      done = true
-      document.removeEventListener('visibilitychange', acquire)
-      void lock?.release()
-    }
-  }, [active])
 }
 
 let audio: AudioContext | undefined
