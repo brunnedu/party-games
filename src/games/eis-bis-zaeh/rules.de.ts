@@ -13,7 +13,7 @@ export const rules: Rules = {
     },
     {
       title: 'Aufdecken',
-      text: 'Der Käpten deckt die Zahlen einzeln auf, von der vermutlich tiefsten zur höchsten.',
+      text: 'Der Käpten deckt die Zahlen einzeln auf, von der vermutlich tiefsten zur höchsten, und hält dafür «Aufdecken» gedrückt.',
     },
   ],
   sections: [

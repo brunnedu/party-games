@@ -99,7 +99,7 @@
 }
 
 .zaeh-order li.me {
-  background: var(--warn-bg);
+  background-color: var(--warn-bg);
 }
 
 .zaeh-player {
@@ -123,13 +123,65 @@
 
 .zaeh-reveal {
   flex: none;
+  /* Room for both labels, so the button doesn't change size. */
+  min-width: 6.8rem;
   min-height: 44px;
-  padding: 6px 12px;
+  padding: 6px 8px;
   border: 2px solid var(--accent-dark);
   border-bottom-width: 4px;
   border-radius: var(--radius);
-  background: var(--surface);
+  background-color: var(--surface);
   font-weight: 700;
+  /* Holding must not select text or open menus, but swiping still scrolls. */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: pan-y;
+}
+
+.zaeh-reveal > * {
+  pointer-events: none;
+}
+
+/* While "Aufdecken" is held, a bar fills the whole row, because the finger
+   covers the button. */
+.seat-list.zaeh-order li,
+/* Liar's Dice styles ".seat-list li.me" too, which would remove the bar. */
+.seat-list.zaeh-order li.me {
+  background-image: linear-gradient(#f2a65a, #f2a65a);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+}
+
+/* Keep the time in sync with RevealButton.tsx. */
+.zaeh-order li:has(.zaeh-reveal.holding) {
+  animation: zaeh-fill 0.6s linear forwards;
+}
+
+/* Otherwise the button would hide the end of the bar. */
+.zaeh-reveal.holding {
+  background-color: transparent;
+}
+
+/* Shows how far the bar still has to go. */
+.zaeh-order li:has(.zaeh-reveal.holding) {
+  box-shadow: inset 0 0 0 2px var(--accent-dark);
+}
+
+@keyframes zaeh-fill {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* Without animations, the whole row lights up instead. */
+@media (prefers-reduced-motion: reduce) {
+  .zaeh-order li:has(.zaeh-reveal.holding) {
+    background-size: 100% 100%;
+  }
 }
 
 .zaeh-answers {

@@ -88,8 +88,8 @@ React, TypeScript, Supabase and GitHub Pages.
 - **Answers:** the captain starts, then the others in seating order. Each answer matches its number
   on the question's scale. Say it, act it out or type it; speaking needs no tap. Don't name or hint
   at your number. Typed answers can be corrected until the first reveal.
-- **Reveal:** the captain reveals the numbers one at a time, aiming from lowest to highest. Each one
-  adds a unicorn, or a poop if it is lower than the one just before.
+- **Reveal:** the captain reveals the numbers one at a time by holding "Aufdecken" briefly, aiming
+  from lowest to highest. Each one adds a unicorn, or a poop if it is lower than the one just before.
 - There is no fixed end. The app adds up unicorns and poops, and the host can finish at any time.
 - The captain can cancel a round until the first reveal, the host at any time. It doesn't count.
 - New players can join between rounds. If the captain leaves, the round is cancelled. Below 3
