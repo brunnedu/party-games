@@ -1,0 +1,239 @@
+/* Two classes, to win over ".tabs" regardless of stylesheet order. */
+.tabs.deck-tabs {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.zaeh-question {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+/* The two ends of the scale, under a bar from cold to warm. */
+.zaeh-scale {
+  align-self: stretch;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 8px solid;
+  border-image: linear-gradient(90deg, #8fc1de, #f4d35e, #e8824a) 1;
+}
+
+.zaeh-scale span {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.zaeh-scale span:last-child {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.zaeh-scale strong {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.card.zaeh-number {
+  width: 100%;
+  gap: 4px;
+  border: 2px dashed var(--border-strong);
+}
+
+.zaeh-number strong {
+  font-family: var(--font-hand);
+  font-size: 4.2rem;
+  line-height: 1;
+}
+
+.zaeh-track {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zaeh-track li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 4.2rem;
+  padding: 6px 4px;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  animation: pop-in 0.45s ease-out backwards;
+}
+
+.zaeh-track li.mistake {
+  border-color: var(--bad);
+  background: var(--warn-bg);
+  animation: shake 0.5s ease-in-out;
+}
+
+.zaeh-track strong {
+  font-family: var(--font-hand);
+  font-size: 2.4rem;
+  line-height: 1;
+}
+
+.zaeh-track small {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zaeh-order li {
+  min-height: 52px;
+}
+
+.zaeh-order li.me {
+  background: var(--warn-bg);
+}
+
+.zaeh-player {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.zaeh-answer {
+  overflow-wrap: anywhere;
+}
+
+.zaeh-revealed {
+  min-width: 2rem;
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.zaeh-reveal {
+  flex: none;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 2px solid var(--accent-dark);
+  border-bottom-width: 4px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-weight: 700;
+}
+
+.zaeh-answers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.player-list li.zaeh-past {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+/* ---- The question list --------------------------------------------------- */
+
+/* A fixed height, so the sheet doesn't jump while searching. */
+.question-sheet[open] {
+  height: 92vh;
+  height: 92dvh;
+}
+
+.question-tools {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 16px 10px;
+  border-bottom: 2px dashed var(--border);
+}
+
+.question-sheet .rules-body {
+  flex: 1;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+}
+
+.question-list {
+  flex: none;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.question-list.drawn {
+  padding: 0 8px;
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+}
+
+.question {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  column-gap: 8px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.drawn .question {
+  border: 0;
+}
+
+.question-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+
+.question.open .question-text > span:first-child {
+  font-weight: 700;
+}
+
+.question-scale {
+  font-size: 0.85rem;
+}
+
+.question-tags {
+  display: flex;
+  gap: 6px;
+}
+
+.question .button {
+  grid-column: 1 / -1;
+  margin-bottom: 10px;
+}
+
+.favorite {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 1.6rem;
+}
+
+/* Both totals on one line, also on a narrow phone. */
+.zaeh-total {
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 11vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
