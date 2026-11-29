@@ -2,6 +2,7 @@ import { WORDS_DE } from '../src/games/decodo/words.de.ts'
 import { ditoCards } from '../src/games/dito/categories.de.ts'
 import { CATEGORIES_DE } from '../src/games/imposter/words.de.ts'
 import { ALL_WORDS_DE } from '../src/games/just-one/words.de.ts'
+import { DRAW_WORDS_DE } from '../src/games/mal-imposter/words.de.ts'
 import { SENTENCES_DE } from '../src/games/walter/sentences.de.ts'
 import { QUESTIONS_DE } from '../src/games/pi-mal-duume/questions.de.ts'
 import { PAIRS_DE } from '../src/games/wavelength/pairs.de.ts'
@@ -99,8 +100,23 @@ export function pimalQuestionsSql(): string {
   ].join('\n')
 }
 
+/** The same for the secret words of "Mal-Imposter". */
+export function malImposterWordsSql(): string {
+  const rows = Object.entries(DRAW_WORDS_DE)
+    .flatMap(([category, words]) => words.map((w) => `  (${quote(w)}, ${quote(category)})`))
+    .join(',\n')
+  return [
+    '-- Generated from src/games/mal-imposter/words.de.ts by `npm run words`. Do not edit.',
+    'delete from private.mal_imposter_words;',
+    'insert into private.mal_imposter_words (word, category) values',
+    `${rows};`,
+    '',
+  ].join('\n')
+}
+
 /** Migration name suffix -> SQL */
 export const WORD_MIGRATIONS = {
+  mal_imposter_wordlist: malImposterWordsSql,
   just_one_words: justOneWordsSql,
   imposter_words: imposterWordsSql,
   wavelength_pairs: wavelengthPairsSql,
