@@ -23,6 +23,7 @@ I built it in my free time, with the help of [Claude Code](https://claude.com/cl
 | Game | Players | The idea |
 |---|---|---|
 | **Wavelength** | 2–10 | Guess where a clue falls between two opposites, together or against each other |
+| **Pi mal Duume** | 3–10 | Guess a number, then bet on who came closest without going over |
 | **Eis bis Zäh** | 3–10 | Answer to match your secret number, so the captain can put everyone in order |
 | **Just One** | 3–10 | Give one-word clues to help one player guess, but matching clues cancel out |
 | **Dito!** | 3–10 | Write what the others write too, because only shared answers score |
@@ -72,6 +73,34 @@ React, TypeScript, Supabase and GitHub Pages.
   players can join between rounds.
 - If the clue-giver leaves, the round is replaced. The game ends below 2 players, or below 3 in a
   competitive game.
+
+</details>
+
+<details>
+<summary><b>Pi mal Duume</b></summary>
+
+- 3–10 players. The host chooses 5, 7 (default) or 10 questions in the lobby. All questions have a
+  number of 0 or more as their answer. There is one mixed set of 300.
+- **Guessing:** every phone shows the question. Guesses are secret and can be changed until the last
+  one is in.
+- **Board:** the guesses are lined up with their authors; equal guesses share a place. The middle one
+  pays 2 to 1, then 3, 4 and at most 5 to 1 outwards. With an even number of different guesses, the
+  middle stays empty and the two middle ones pay 3 to 1. "All guesses too high" pays 6 to 1.
+- **Betting:** everyone places two chips, on one place or two, also on their own guess. Each chip is
+  worth 1 and always comes back. Any number of your points can ride on a chip. Chips are visible at
+  once and can be moved until you tap "Fertig".
+- **Winner:** the closest guess that isn't too high (an exact one counts). Each of its authors gets 3
+  points. A winning chip gains its whole stake times the odds, and you keep the stake: a chip with 4
+  points at 3 to 1 gains 15. A losing chip loses only the points on it.
+- After the last question, the highest score wins; ties are shared.
+- The app shows the answer with its source. A 60-second timer only warns. The host can go on without
+  people who are offline (unfinished bets don't count), replace a question, or cancel it after the
+  result, which takes back its points. A new one follows.
+- New players can join after a result, with 0 points. A leaver's guess stays on the board. Below 3
+  players the game ends. A room doesn't repeat a question until it has seen them all.
+
+Inspired by Wits & Wagers by Dominic Crapuchettes (North Star Games). Questions and artwork here are
+our own; the answers were checked against the German Wikipedia.
 
 </details>
 

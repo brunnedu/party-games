@@ -135,6 +135,10 @@ export const t = {
     zaeh_deck_not_selected: 'Diese Frage gehört nicht zur gewählten Auswahl.',
     zaeh_question_too_long: 'Die Frage darf höchstens 200 Zeichen lang sein.',
     zaeh_reveal_started: 'Das geht nicht mehr, es wird schon aufgedeckt.',
+    pimal_invalid_guess: 'Gib eine Zahl ab 0 ein, mit höchstens 6 Nachkommastellen.',
+    pimal_not_enough_points: 'So viele Punkte hast du nicht.',
+    pimal_bets_locked: 'Deine Chips liegen schon fest.',
+    pimal_place_both: 'Setze zuerst beide Chips.',
     unknown: 'Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es nochmal.',
   },
 }
