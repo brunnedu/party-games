@@ -186,10 +186,13 @@ describe('secrets', () => {
       expect((await g.snap(await g.mate(id))).code).toBeNull()
     }
     const giver = await g.encryptor(RED)
-    await g.act(giver, 'submit', ['Alpha', 'Beta', 'Gamma'])
-    expect((await g.snap(giver)).pending).toEqual(['Alpha', 'Beta', 'Gamma'])
+    // No keyword contains "#", so these can't turn up in a team's own words by
+    // chance ("Alpha" once did, inside "Alphabet").
+    const secret = ['Clue #1', 'Clue #2', 'Clue #3']
+    await g.act(giver, 'submit', secret)
+    expect((await g.snap(giver)).pending).toEqual(secret)
     for (const user of g.users.filter((u) => u !== giver)) {
-      expect(JSON.stringify(await g.snap(user))).not.toContain('Alpha')
+      expect(JSON.stringify(await g.snap(user))).not.toContain('#')
     }
     expect((await g.snap()).history).toEqual([])
   })
