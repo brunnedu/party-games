@@ -30,6 +30,7 @@ I built it in my free time, with the help of [Claude Code](https://claude.com/cl
 | **Der wahre Walter** | 3–10 | Fake your friend's answer so well that the others fall for it |
 | **Liar's Dice** | 2–10 | Bluff about the dice, and know when to call someone else's bluff |
 | **Imposter** | 3–10 | Everyone knows the secret word, except one of you |
+| **Mal-Imposter** | 3–10 | Draw one picture together, a line at a time, while one of you doesn’t know what it is |
 | **Extreme Activity** | 4+ | Two teams explain, act, pose and make noises |
 | **Decodo** | 4–8 | Two teams send secret codes with clues the other side shouldn't crack |
 
@@ -60,6 +61,8 @@ React, TypeScript, Supabase and GitHub Pages.
 - **Dito!:** the game idea is by Martin Ang (published as JinxO and, in German, by Game Factory).
   Categories and artwork here are our own.
 - **Der wahre Walter:** the game idea is by Urs Hostettler (Fata Morgana Spiele). Sentences and
+  artwork here are our own.
+- **Mal-Imposter:** inspired by A Fake Artist Goes to New York by Jun Sasaki (Oink Games). Words and
   artwork here are our own.
 - **Decodo:** game idea by Thomas Dagenais-Lespérance. Words and artwork here are our own.
 

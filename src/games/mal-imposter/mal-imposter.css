@@ -1,0 +1,148 @@
+/* ---- Drawing area --------------------------------------------------------- */
+
+.drawing-area {
+  display: block;
+  width: 100%;
+  /* Also fits a phone held sideways. */
+  max-width: min(100%, 85vh);
+  align-self: center;
+  aspect-ratio: 1;
+  background: #fffdf6;
+  border: 3px solid var(--border);
+  border-radius: var(--radius);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* While it is your turn, touching it draws instead of scrolling. */
+.drawing-area.active {
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.below-drawing p {
+  margin: 0;
+}
+
+.below-drawing {
+  scroll-margin-bottom: 12px;
+}
+
+.line-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.turn-banner {
+  text-align: center;
+}
+
+.turn-banner p {
+  margin: 0;
+}
+
+.turn-banner.mine .role {
+  padding: 4px 12px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+}
+
+/* ---- Names and colours ---------------------------------------------------- */
+
+.pen-legend ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pen-legend p {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+}
+
+.pen-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 40px;
+  padding: 4px 10px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+}
+
+.pen-chip.current {
+  border-color: var(--pen);
+  background: var(--warn-bg);
+}
+
+.pen-chip.gone {
+  opacity: 0.6;
+}
+
+.pen-dot {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pen);
+}
+
+/* ---- Hold-to-reveal strip -------------------------------------------------- */
+
+/* Low, to leave room for the drawing. */
+.card.secret-strip {
+  width: 100%;
+  /* Same size hidden and revealed, so a glance gives nothing away. */
+  height: 5.6rem;
+  justify-content: center;
+  gap: 2px;
+  padding-block: 6px;
+}
+
+.secret-strip-word {
+  font-family: var(--font-hand);
+  font-size: clamp(1.7rem, 8vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.secret-strip-word.imposter {
+  color: var(--bad);
+}
+
+/* ---- Voting ---------------------------------------------------------------- */
+
+.mal-vote-options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mal-vote-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  text-align: left;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.mal-vote-option[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--warn-bg);
+}

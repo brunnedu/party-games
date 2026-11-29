@@ -85,6 +85,7 @@ export const t = {
     room_full: 'Der Raum ist voll.',
     game_running: 'Das Spiel läuft schon. Versuche es später nochmal.',
     invalid_vote: 'Dafür kannst du nicht stimmen.',
+    invalid_line: 'Die Linie konnte nicht gespeichert werden. Zeichne sie nochmal.',
     invalid_answer: 'Die Antwort muss 1 bis 100 Zeichen lang sein.',
     answer_locked: 'Deine Antwort als Sphinx ist fix.',
     answers_missing: 'Es fehlen noch Antworten.',
