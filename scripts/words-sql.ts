@@ -3,6 +3,7 @@ import { ditoCards } from '../src/games/dito/categories.de.ts'
 import { CATEGORIES_DE } from '../src/games/imposter/words.de.ts'
 import { ALL_WORDS_DE } from '../src/games/just-one/words.de.ts'
 import { SENTENCES_DE } from '../src/games/walter/sentences.de.ts'
+import { QUESTIONS_DE } from '../src/games/pi-mal-duume/questions.de.ts'
 import { PAIRS_DE } from '../src/games/wavelength/pairs.de.ts'
 
 const quote = (text: string) => `'${text.replaceAll("'", "''")}'`
@@ -83,6 +84,21 @@ export function decodoWordsSql(): string {
   ].join('\n')
 }
 
+/** The same for the questions of "Pi mal Duume". */
+export function pimalQuestionsSql(): string {
+  const rows = QUESTIONS_DE.map(([id, question, unit, answer, article, note]) => {
+    const source = `https://de.wikipedia.org/wiki/${encodeURIComponent(article.replaceAll(' ', '_'))}`
+    return `  (${id}, ${quote(question)}, ${quote(unit)}, ${answer}, ${note ? quote(note) : 'null'}, ${quote(source)})`
+  }).join(',\n')
+  return [
+    '-- Generated from src/games/pi-mal-duume/questions.de.ts by `npm run words`. Do not edit.',
+    'delete from private.pimal_questions;',
+    'insert into private.pimal_questions (id, question, unit, answer, note, source) values',
+    `${rows};`,
+    '',
+  ].join('\n')
+}
+
 /** Migration name suffix -> SQL */
 export const WORD_MIGRATIONS = {
   just_one_words: justOneWordsSql,
@@ -91,4 +107,5 @@ export const WORD_MIGRATIONS = {
   walter_sentences: walterSentencesSql,
   dito_cards: ditoCardsSql,
   decodo_words: decodoWordsSql,
+  pimal_questions: pimalQuestionsSql,
 }

@@ -6,12 +6,13 @@ import { extremeActivity } from './extreme-activity'
 import { imposter } from './imposter'
 import { justOne } from './just-one'
 import { liarsDice } from './liars-dice'
+import { piMalDuume } from './pi-mal-duume'
 import { walter } from './walter'
 import { wavelength } from './wavelength'
 
 /** The sections of the start screen, in the order they are shown. */
 export const GAME_GROUPS = [
-  { id: 'warmUp', games: [wavelength, eisBisZaeh, justOne, dito] },
+  { id: 'warmUp', games: [wavelength, piMalDuume, eisBisZaeh, justOne, dito] },
   { id: 'bluff', games: [walter, liarsDice, imposter] },
   { id: 'teams', games: [extremeActivity, decodo] },
 ] as const
