@@ -2,7 +2,7 @@
 export const t = {
   appName: 'Spielchiste',
   tagline: 'Handy füre, jetzt wird gspielt.',
-  groups: { warmUp: 'Zum Warmwerde', bluff: 'Zum Bluffe', teams: 'Für Teams' },
+  groups: { warmUp: 'Zum Warmwerde', bluff: 'Zum Bluffe', teams: 'Für Teams', pair: 'Für zwei' },
   players: (min: number, max: number) => `${min}–${max} Personen`,
   loading: 'Laden …',
   back: 'Zur Übersicht',
@@ -140,6 +140,11 @@ export const t = {
     pimal_not_enough_points: 'So viele Punkte hast du nicht.',
     pimal_bets_locked: 'Deine Chips liegen schon fest.',
     pimal_place_both: 'Setze zuerst beide Chips.',
+    doppelagent_one_word: 'Der Hinweis muss ein einziges Wort sein, höchstens 30 Zeichen lang.',
+    doppelagent_no_number: 'Wähle noch eine Zahl.',
+    doppelagent_word_on_board:
+      'Das ist ein Wort auf dem Brett oder ein Teil davon. Wähle einen anderen Hinweis.',
+    doppelagent_guess_first: 'Rate zuerst mindestens ein Wort.',
     unknown: 'Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es nochmal.',
   },
 }
