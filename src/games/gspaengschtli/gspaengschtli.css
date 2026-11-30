@@ -1,0 +1,293 @@
+.gsp {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'status' 'top' 'board' 'bottom' 'panel';
+  gap: 8px;
+}
+
+.gsp-status {
+  grid-area: status;
+}
+
+.gsp-turn {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 3.4rem;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.gsp-turn.news {
+  background: var(--warn-bg);
+}
+
+.gsp-turn strong {
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.gsp-turn span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.gsp-turn.news span {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.card.gsp-result {
+  gap: 4px;
+  padding: 10px;
+}
+
+/* The captured ghosts. */
+.gsp-tally {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 30px;
+  font-size: 0.8rem;
+}
+
+.gsp-tally > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gsp-top {
+  grid-area: top;
+}
+
+.gsp-bottom {
+  grid-area: bottom;
+}
+
+.gsp-slots {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.gsp-slot-group {
+  display: flex;
+  gap: 2px;
+}
+
+.gsp-slot {
+  display: block;
+  width: 22px;
+  height: 24px;
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 11px 11px 4px 4px;
+}
+
+.gsp-slot.full {
+  border: 0;
+}
+
+.gsp-slot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The board reaches into the page's side margins, for bigger squares. */
+.gsp-boardwrap {
+  grid-area: board;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-inline: -8px;
+}
+
+.gsp-exits,
+.gsp-board {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.gsp-exits {
+  padding-inline: 4px;
+}
+
+.gsp-exit {
+  height: 40px;
+  padding: 0;
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--border-strong);
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gsp-exit:last-child {
+  grid-column: 6;
+}
+
+.gsp-exit:disabled {
+  opacity: 1;
+}
+
+.gsp-exit.open {
+  border-style: solid;
+  border-color: var(--accent-dark);
+  background: var(--accent);
+  color: var(--accent-text);
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+.gsp-board {
+  padding: 4px;
+  background: var(--border-strong);
+  border-radius: 10px;
+}
+
+.gsp-cell {
+  position: relative;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: var(--slot);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.gsp-cell.dark {
+  background: #d9c699;
+}
+
+.gsp-cell[aria-disabled='true'] {
+  cursor: default;
+}
+
+.gsp-cell > svg {
+  position: absolute;
+  inset: 6%;
+  width: 88%;
+  height: 88%;
+}
+
+/* A small mark on the squares that lead out. */
+.gsp-cell.corner::before {
+  content: '↑';
+  position: absolute;
+  top: 0;
+  left: 4px;
+  font-size: 0.8rem;
+  color: var(--accent-dark);
+}
+
+.gsp-cell.start {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.gsp-cell.last-from {
+  background: #c9d3dc;
+  box-shadow: inset 0 0 0 3px #4f6f9f;
+}
+
+.gsp-cell.last-to {
+  box-shadow: inset 0 0 0 4px #4f6f9f;
+}
+
+.gsp-cell.revealed {
+  background: #8d8a99;
+}
+
+.gsp-cell.selected {
+  background: var(--warn-bg);
+  box-shadow: inset 0 0 0 4px var(--accent);
+}
+
+.gsp-cell.target::after {
+  content: '';
+  position: absolute;
+  inset: 36%;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.gsp-cell.target.occupied::after {
+  inset: 2px;
+  border: 4px dashed var(--accent);
+  border-radius: 6px;
+  background: none;
+  opacity: 1;
+}
+
+.gsp-panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.gsp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* On short phones the big title makes way, so that the board and both rows of
+   captured ghosts fit. */
+@media (pointer: coarse) and (max-height: 760px) {
+  .page:has(.gsp) > h1 {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsp-exit.open {
+    animation: none;
+  }
+}
+
+/* Sideways: only for a touch phone held sideways, never on a computer. The
+   board fills the height, and everything else sits beside it. */
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 540px) {
+  .page:has(.gsp) {
+    max-width: none;
+    padding: 8px max(12px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+
+  .page:has(.gsp) > .page-header,
+  .page:has(.gsp) > h1 {
+    display: none;
+  }
+
+  .gsp {
+    grid-template-columns: auto minmax(12rem, 20rem);
+    grid-template-areas: 'board status' 'board top' 'board bottom' 'board panel';
+    grid-template-rows: auto auto auto 1fr;
+    justify-content: center;
+    column-gap: 14px;
+    align-items: start;
+  }
+
+  /* As high as the screen, less the margins and the exits above the board. */
+  .gsp-boardwrap {
+    width: calc(100svh - 16px - 43px);
+    margin: 0;
+  }
+}
