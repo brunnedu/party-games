@@ -1,0 +1,349 @@
+/* Two classes, to win over ".tabs" regardless of stylesheet order. */
+.tabs.doppel-turns {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.doppel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'status' 'board' 'panel';
+  gap: 10px;
+}
+
+.doppel-status {
+  grid-area: status;
+}
+
+/* Five columns need all the width they can get, so the board reaches into the
+   page's side margins. */
+.doppel-board {
+  grid-area: board;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  margin-inline: -8px;
+}
+
+.doppel-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 62px;
+  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 var(--border);
+  font-weight: 700;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+
+.doppel-card[aria-disabled='true'] {
+  cursor: default;
+}
+
+.doppel-word {
+  white-space: nowrap;
+  font-size: var(--word-size, 11px);
+}
+
+.doppel-tried {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  left: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 9px;
+  text-align: center;
+}
+
+/* The key: a colour and a symbol, so that colour is not the only sign. */
+.doppel-card.key-green {
+  background: #d5e8c8;
+  border-color: var(--good);
+}
+
+.doppel-card.key-assassin {
+  background: #4a4038;
+  border-color: #221c16;
+  color: #fff;
+}
+
+.doppel-card.key-green::after,
+.doppel-card.key-assassin::after,
+.doppel-card.found::after,
+.doppel-card.found-keyed::after {
+  position: absolute;
+  top: 1px;
+  right: 4px;
+  font-size: 11px;
+}
+
+.doppel-card.key-green::after {
+  content: '●';
+  color: var(--good);
+}
+
+.doppel-card.key-assassin::after {
+  content: '✕';
+  color: #fff;
+}
+
+.doppel-card.found {
+  background: var(--good);
+  border-color: #274a25;
+  box-shadow: none;
+  color: #fff;
+}
+
+.doppel-card.found::after {
+  content: '✓';
+}
+
+/* Found, while a key is on the board: ticked off and framed. */
+.doppel-card.found-keyed {
+  border: 3px solid var(--good);
+  box-shadow: none;
+}
+
+.doppel-card.found-keyed::after {
+  content: '✓';
+  top: -1px;
+  right: 2px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.doppel-card.found-keyed:not(.key-assassin)::after {
+  color: var(--good);
+}
+
+.doppel-card.found-keyed .doppel-word {
+  text-decoration: line-through;
+}
+
+.doppel-card.closed {
+  background: var(--border);
+  box-shadow: none;
+  color: var(--muted);
+}
+
+.doppel-card.selected {
+  z-index: 1;
+  outline: 4px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.doppel-card.hit {
+  z-index: 1;
+  outline: 4px solid var(--bad);
+  outline-offset: -1px;
+  animation: shake 0.5s ease-in-out;
+}
+
+.doppel-panel {
+  grid-area: panel;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.card.doppel-panel-card {
+  padding: 12px;
+}
+
+.doppel-clue {
+  font-family: var(--font-hand);
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.doppel-clue-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5rem;
+  gap: 8px;
+}
+
+.doppel-clue-form > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+
+.doppel-clue-form select {
+  /* At least 16px, otherwise iOS zooms in on focus. */
+  font: inherit;
+  font-size: 1.15rem;
+  min-width: 0;
+  padding: 0 8px;
+  border: 2px dashed var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Holding must not select text, open menus or scroll the page. */
+.button.doppel-hold {
+  background-image: linear-gradient(rgb(255 255 255 / 30%), rgb(255 255 255 / 30%));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  overflow-wrap: anywhere;
+}
+
+/* The press-down look would move the button under the finger. */
+.button.doppel-hold:active:not(:disabled) {
+  transform: none;
+  border-bottom-width: 5px;
+  margin-bottom: 0;
+}
+
+.button.doppel-hold.holding {
+  animation: doppel-fill 0.6s linear forwards;
+}
+
+@keyframes doppel-fill {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* Without animations, the whole button lights up instead. */
+@media (prefers-reduced-motion: reduce) {
+  .button.doppel-hold.holding {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}
+
+.doppel-last {
+  font-weight: 700;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.doppel-history ol {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doppel-history li {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.doppel-guesses {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.doppel-chip {
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.doppel-chip.result-g {
+  background: var(--good);
+  border-color: var(--good);
+  color: #fff;
+}
+
+.doppel-chip.result-g::after {
+  content: ' ✓';
+}
+
+.doppel-chip.result-a {
+  background: #4a4038;
+  border-color: #221c16;
+  color: #fff;
+}
+
+.doppel-chip.result-a::after {
+  content: ' ✕';
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Sideways: only for a touch phone held sideways, never on a computer. The
+   board fills the height, and everything for the turn sits beside it. */
+@media (orientation: landscape) and (pointer: coarse) and (max-height: 540px) {
+  .page:has(.doppel) {
+    max-width: none;
+    padding: 8px max(12px, env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom))
+      max(12px, env(safe-area-inset-left));
+  }
+
+  .page:has(.doppel) > .page-header,
+  .page:has(.doppel) > h1 {
+    display: none;
+  }
+
+  .doppel {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    grid-template-areas: 'board status' 'board panel';
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  .doppel-board {
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    height: calc(100svh - 16px);
+    margin: 0;
+  }
+
+  .doppel-card {
+    height: auto;
+  }
+
+  .doppel .status-bar {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  /* The column is narrow and short: the word gets a row of its own, number and
+     "send" share one, and the explanation makes way for the buttons. */
+  .doppel-clue-form {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+  }
+
+  .doppel-clue-word {
+    grid-column: 1 / -1;
+  }
+
+  .doppel-clue-form > .button[type='submit'] {
+    grid-column: 2;
+  }
+
+  .doppel-clue-form > p {
+    display: none;
+  }
+}

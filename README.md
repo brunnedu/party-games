@@ -33,6 +33,7 @@ I built it in my free time, with the help of [Claude Code](https://claude.com/cl
 | **Mal-Imposter** | 3–10 | Draw one picture together, a line at a time, while one of you doesn’t know what it is |
 | **Extreme Activity** | 4+ | Two teams explain, act, pose and make noises |
 | **Decodo** | 4–8 | Two teams send secret codes with clues the other side shouldn't crack |
+| **Doppelagent** | 2 | Find all the agents together with one-word clues, and steer clear of the assassins |
 
 The games are in German (Swiss spelling).
 
@@ -65,6 +66,8 @@ React, TypeScript, Supabase and GitHub Pages.
 - **Mal-Imposter:** inspired by A Fake Artist Goes to New York by Jun Sasaki (Oink Games). Words and
   artwork here are our own.
 - **Decodo:** game idea by Thomas Dagenais-Lespérance. Words and artwork here are our own.
+- **Doppelagent:** inspired by Codenames: Duet by Vlaada Chvátil and Scot Eaton (Czech Games
+  Edition). Words and artwork here are our own.
 
 ---
 
