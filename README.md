@@ -71,8 +71,6 @@ React, TypeScript, Supabase and GitHub Pages.
 - **Doppelagent:** inspired by Codenames: Duet by Vlaada Chvátil and Scot Eaton (Czech Games
   Edition). Words and artwork here are our own.
 - **Gspängschtli:** inspired by Ghosts (Geister) by Alex Randolph. Artwork here is our own.
-- **Gschmackssach:** similar to published ranking-and-guessing games such as First to Worst and
-  Priorities (Hasbro). Topics and artwork here are our own.
 
 ---
 
