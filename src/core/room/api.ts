@@ -69,4 +69,10 @@ export const roomApi = {
     rpc('kick_player', { p_room_id: roomId, p_user_id: userId }),
   claimHost: (roomId: string) => rpc('claim_host', { p_room_id: roomId }),
   returnToLobby: (roomId: string) => rpc('return_to_lobby', { p_room_id: roomId }),
+  /** Host, in the lobby: the same room goes on with another game. */
+  changeGame: (roomId: string, gameType: string) =>
+    rpc('change_game', { p_room_id: roomId, p_game_type: gameType }),
+  /** In the lobby: changes one's own name. */
+  rename: (roomId: string, name: string) =>
+    rpc('rename_player', { p_room_id: roomId, p_name: name }),
 }
