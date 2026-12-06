@@ -22,9 +22,9 @@ export const rules: Rules = {
       items: [
         'Ein genau richtiger Tipp ist nicht zu hoch. Gleiche Tipps teilen sich ein Feld.',
         'Der Tipp in der Mitte zahlt 2 zu 1, nach aussen 3, 4 und höchstens 5 zu 1.',
-        'Bei einer geraden Anzahl Tipps bleibt die Mitte leer, und die beiden mittleren zahlen 3 zu 1.',
+        'Bei einer geraden Anzahl Tipps bleibt die Mitte leer, und die beiden mittleren zahlen 2 zu 1.',
         '«Alle Tipps zu hoch» zahlt 6 zu 1.',
-        'Wer den besten Tipp geschrieben hat, bekommt 3 Punkte. Bei gleichen Tipps bekommen sie alle.',
+        'Wer den besten Tipp geschrieben hat, bekommt doppelt so viele Punkte, wie der Tipp zahlt: bei 3 zu 1 sind es 6. Bei gleichen Tipps bekommen sie alle.',
       ],
     },
     {
@@ -34,7 +34,7 @@ export const rules: Rules = {
         'Jeder Chip zählt 1 und bleibt dir immer.',
         'Dazu kannst du beliebig viele deiner Punkte auf einen Chip legen. Liegt er falsch, sind sie weg.',
         'Liegt er richtig, behältst du sie und gewinnst den ganzen Einsatz mal die Quote: Ein Chip mit 4 Punkten bei 3 zu 1 bringt 15.',
-        'Alle sehen die Chips sofort. Bis du auf «Fertig» tippst, kannst du sie verschieben.',
+        'Niemand sieht deine Chips, bis die Runde aufgelöst ist. Bis du auf «Fertig» tippst, kannst du sie verschieben.',
       ],
     },
     {
