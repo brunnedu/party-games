@@ -57,8 +57,8 @@ export const t = {
   },
   previousChoice: (part: string) => `${part}: zurück`,
   nextChoice: (part: string) => `${part}: weiter`,
-  profileLocksSoon: 'Name und Tier bleiben fix, sobald das nächste Spiel startet.',
-  profileLocked: 'Name und Tier sind für diesen Abend fix. Der Host kann sie freigeben.',
+  profileLocksSoon:
+    'Name und Tier bleiben fix, sobald das nächste Spiel startet. Der Host kann sie freigeben.',
   save: 'Speichern',
   cancel: 'Abbrechen',
   seatOrderTitle: 'Sitzreihenfolge',
