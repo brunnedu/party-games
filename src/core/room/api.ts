@@ -13,6 +13,10 @@ export interface Player {
   user_id: string
   name: string
   seat_order: number
+  /** See core/avatar; null until their phone has sent one. */
+  avatar?: string | null
+  /** Name and avatar are fixed: a game has started since they joined. */
+  locked?: boolean
 }
 
 export interface RoomSnapshot {
@@ -72,7 +76,13 @@ export const roomApi = {
   /** Host, in the lobby: the same room goes on with another game. */
   changeGame: (roomId: string, gameType: string) =>
     rpc('change_game', { p_room_id: roomId, p_game_type: gameType }),
-  /** In the lobby: changes one's own name. */
-  rename: (roomId: string, name: string) =>
-    rpc('rename_player', { p_room_id: roomId, p_name: name }),
+  /** In the lobby, while free: changes one's own name and avatar. */
+  setProfile: (roomId: string, name: string, avatar: string) =>
+    rpc('set_profile', { p_room_id: roomId, p_name: name, p_avatar: avatar }),
+  /** Gives oneself a first avatar, at any time. */
+  setFirstAvatar: (roomId: string, avatar: string) =>
+    rpc('set_profile', { p_room_id: roomId, p_name: null, p_avatar: avatar }),
+  /** Host: frees one person until the next game starts. */
+  unlockPlayer: (roomId: string, userId: string) =>
+    rpc('unlock_player', { p_room_id: roomId, p_user_id: userId }),
 }

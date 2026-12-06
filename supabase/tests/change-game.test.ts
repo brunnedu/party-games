@@ -99,32 +99,6 @@ describe('change_game', () => {
   it('is not open to the outside', async () => {
     const { roomId } = await createRoom(t, 3, 'just-one')
     await expect(t.as(null, `select public.change_game($1, 'pi-mal-duume')`, [roomId])).rejects.toThrow()
-    await expect(t.as(null, `select public.rename_player($1, 'x')`, [roomId])).rejects.toThrow()
-  })
-})
-
-describe('rename_player', () => {
-  it('changes only the caller’s name, in the lobby', async () => {
-    const { users, roomId } = await createRoom(t, 3, 'just-one')
-    await t.call(users[1]!, 'rename_player', roomId, '  Anna ')
-    expect((await players(roomId)).map((p: any) => p.name)).toEqual(['Spieler 1', 'Anna', 'Spieler 3'])
-    // Seats stay, so the avatar stays too.
-    expect((await players(roomId)).map((p: any) => p.seat_order)).toEqual([1, 2, 3])
-  })
-
-  it('keeps names unique, case aside, but allows keeping one’s own', async () => {
-    const { users, roomId } = await createRoom(t, 3, 'just-one')
-    await expect(t.call(users[1]!, 'rename_player', roomId, 'spieler 3')).rejects.toThrow(
-      'name_taken',
-    )
-    await t.call(users[1]!, 'rename_player', roomId, 'SPIELER 2')
-    await expect(t.call(users[1]!, 'rename_player', roomId, '   ')).rejects.toThrow()
-  })
-
-  it('is not possible during a game', async () => {
-    const { users, roomId } = await createRoom(t, 3, 'just-one')
-    await t.call(users[0]!, 'just_one_start', roomId)
-    await expect(t.call(users[1]!, 'rename_player', roomId, 'Anna')).rejects.toThrow('wrong_phase')
   })
 })
 

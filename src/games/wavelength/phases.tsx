@@ -264,8 +264,8 @@ export function Reveal({
   const ownPoints = competitive && !isGiver ? (ownGuess?.points ?? 0) : points
   const isFinal = game.rounds_played >= game.rounds_total
   const markers = guesses.map((g) => {
-    const { icon, color } = avatarFor(playerOf(g.player_id))
-    return { id: g.player_id, position: g.position, icon, color: color ?? '#e3d4b1' }
+    const { svg, color } = avatarFor(playerOf(g.player_id))
+    return { id: g.player_id, position: g.position, svg, color: color ?? '#e3d4b1' }
   })
 
   return (

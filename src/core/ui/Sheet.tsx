@@ -10,13 +10,16 @@ const TAP_GUARD_MS = 350
 export function Sheet({
   title,
   doneLabel,
+  footer,
   color,
   onClose,
   children,
 }: {
   title: string
-  /** The button at the bottom. */
-  doneLabel: string
+  /** The closing button at the bottom. */
+  doneLabel?: string
+  /** Instead of it: the sheet's own action; closing is then the cross. */
+  footer?: ReactNode
   /** The game's color, used inside the sheet. */
   color: string
   onClose: () => void
@@ -76,9 +79,11 @@ export function Sheet({
       </div>
       <div className="rules-body">{children}</div>
       <div className="rules-done">
-        <button type="button" className="button" onClick={tap}>
-          {doneLabel}
-        </button>
+        {footer ?? (
+          <button type="button" className="button" onClick={tap}>
+            {doneLabel}
+          </button>
+        )}
       </div>
     </dialog>
   )

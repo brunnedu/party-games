@@ -1,4 +1,6 @@
-import { useState, type FormEvent } from 'react'
+import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
+import { parseAvatar, seatAvatar } from '../avatar/avatar'
 import type { GameDefinition, GameViewProps } from '../game'
 import { roomApi } from '../room/api'
 import { save } from '../storage'
@@ -8,6 +10,7 @@ import { useConfirm } from './ConfirmDialog'
 import { GamePicker } from './GamePicker'
 import { Invite } from './Invite'
 import { PlayerList } from './PlayerList'
+import { ProfileSheet } from './ProfileSheet'
 import { useAction } from './useAction'
 
 export function Lobby({
@@ -23,17 +26,18 @@ export function Lobby({
   const isHost = room.host_id === userId
   const missing = game.minPlayers - players.length
   const [picking, setPicking] = useState(false)
-  const [renaming, setRenaming] = useState(false)
   const me = players.find((p) => p.user_id === userId)
-  const [newName, setNewName] = useState('')
+  const navigate = useNavigate()
+  const location = useLocation()
+  // Open sheets are a step in the browser's history, so that "back" closes them.
+  const editing = (location.state as { sheet?: string } | null)?.sheet === 'profile'
 
-  function rename(e: FormEvent) {
-    e.preventDefault()
-    const name = newName.trim()
+  function saveProfile(name: string, avatar: string) {
     void run(async () => {
-      await roomApi.rename(room.id, name)
+      await roomApi.setProfile(room.id, name, avatar)
       save('name', name)
-      setRenaming(false)
+      save('avatar', avatar)
+      navigate(-1)
     })
   }
 
@@ -85,13 +89,9 @@ export function Lobby({
           players={players}
           userId={userId}
           online={online}
-          onRename={
-            renaming
-              ? undefined
-              : () => {
-                  setNewName(me?.name ?? '')
-                  setRenaming(true)
-                }
+          onEdit={() => navigate(location, { state: { sheet: 'profile' } })}
+          onUnlock={
+            isHost ? (p) => void run(() => roomApi.unlockPlayer(room.id, p.user_id)) : undefined
           }
           onKick={
             isHost
@@ -102,29 +102,7 @@ export function Lobby({
               : undefined
           }
         />
-        {renaming && (
-          <form className="stack" onSubmit={rename}>
-            <label>
-              {t.renameLabel}
-              <input
-                value={newName}
-                onChange={(e) => setNewName(e.target.value)}
-                maxLength={20}
-                autoComplete="nickname"
-                autoFocus
-                required
-              />
-            </label>
-            <div className="row">
-              <button className="button" disabled={busy || !newName.trim()}>
-                {t.save}
-              </button>
-              <button type="button" className="button secondary" onClick={() => setRenaming(false)}>
-                {t.cancel}
-              </button>
-            </div>
-          </form>
-        )}
+        {me?.locked && <p className="muted">{t.profileLocked}</p>}
         {isHost ? (
           <button
             className="button"
@@ -139,6 +117,17 @@ export function Lobby({
         <ErrorMessage>{error}</ErrorMessage>
       </section>
       {confirm.dialog}
+      {editing && me && !me.locked && (
+        <ProfileSheet
+          name={me.name}
+          avatar={parseAvatar(me.avatar) ?? seatAvatar(me.seat_order)}
+          color={game.color}
+          busy={busy}
+          error={error}
+          onSave={saveProfile}
+          onClose={() => navigate(-1)}
+        />
+      )}
     </>
   )
 }

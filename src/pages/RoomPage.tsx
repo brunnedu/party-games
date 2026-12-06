@@ -7,6 +7,7 @@ import {
   useSearchParams,
 } from 'react-router-dom'
 import type { GameDefinition } from '../core/game'
+import { myAvatar } from '../core/avatar/mine'
 import { roomApi, type RoomSnapshot } from '../core/room/api'
 import { useQuery } from '../core/room/useQuery'
 import { useRoomChannel } from '../core/room/useRoomChannel'
@@ -138,6 +139,15 @@ function RoomView({
   const host = players.find((p) => p.user_id === room.host_id)
   const hostOffline = host && online && room.host_id !== userId && !online.has(room.host_id)
   const props = { room, players, userId, online, refresh }
+  // Tells the room which animal this phone has chosen, once.
+  const me = players.find((p) => p.user_id === userId)
+  const needsAvatar = Boolean(me) && !me?.avatar
+  useEffect(() => {
+    if (needsAvatar) {
+      // Without it, the seat's animal is shown; the next visit tries again.
+      roomApi.setFirstAvatar(room.id, myAvatar()).then(refresh, () => {})
+    }
+  }, [needsAvatar, room.id])
   // People talk more than they tap, so phones would lock in the middle of a game.
   useWakeLock(room.status !== 'finished')
 
