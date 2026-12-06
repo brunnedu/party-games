@@ -53,8 +53,7 @@
   fill: #4f86a8;
 }
 
-.zone-label,
-.marker-icon {
+.zone-label {
   text-anchor: middle;
   dominant-baseline: central;
 }
@@ -66,7 +65,7 @@
 }
 
 .marker-icon {
-  font-size: 9px;
+  clip-path: circle(50%);
 }
 
 .marker {

@@ -54,7 +54,8 @@ function Zones({ target }: { target: number }) {
 export interface Marker {
   id: string
   position: number
-  icon: string
+  /** The animal, see avatarFor. */
+  svg: string
   color: string
 }
 
@@ -158,9 +159,15 @@ export function Dial({
           <g key={m.id} className="marker">
             <line x1={x} y1={y} x2={ex} y2={ey} stroke="#33291c" strokeWidth="1.2" />
             <circle cx={x} cy={y} r="8" fill={m.color} stroke="#33291c" strokeWidth="1.2" />
-            <text x={x} y={y} className="marker-icon">
-              {m.icon}
-            </text>
+            <svg
+              x={x - 8}
+              y={y - 8}
+              width="16"
+              height="16"
+              viewBox="-4 -8 108 108"
+              className="marker-icon"
+              dangerouslySetInnerHTML={{ __html: m.svg }}
+            />
           </g>
         )
       })}

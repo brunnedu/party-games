@@ -1,26 +1,21 @@
 import type { CSSProperties } from 'react'
+import { BACKGROUNDS, parseAvatar, seatAvatar } from '../avatar/avatar'
+import { drawAnimal } from '../avatar/draw'
 import type { Player } from '../room/api'
 
-// Assigned by seat, so everyone sees the same avatar without storing anything.
-const AVATARS: readonly [animal: string, color: string][] = [
-  ['🦊', '#f2a65a'],
-  ['🐸', '#a7cf7a'],
-  ['🐙', '#e99bb0'],
-  ['🦉', '#c9a77f'],
-  ['🐳', '#8fc1de'],
-  ['🐝', '#f4d35e'],
-  ['🦄', '#c8aee3'],
-  ['🐢', '#85c2a6'],
-  ['🐼', '#cfd3c4'],
-  ['🦁', '#eec07b'],
-  ['🐧', '#a9b8e0'],
-  ['🦀', '#ee9682'],
-]
+// For someone who has left the room.
+const NOBODY =
+  '<circle cx="50" cy="42" r="18" fill="#8a7655"/><path d="M18 96Q20 64 50 64T82 96Z" fill="#8a7655"/>'
 
-export function avatarFor(player: Player | undefined): { icon: string; color?: string } {
-  if (!player) return { icon: '👤' }
-  const [icon, color] = AVATARS[(player.seat_order - 1) % AVATARS.length]!
-  return { icon, color }
+export function avatarFor(player: Player | undefined): { svg: string; color?: string } {
+  if (!player) return { svg: NOBODY }
+  const parts = parseAvatar(player.avatar) ?? seatAvatar(player.seat_order)
+  return { svg: drawAnimal(parts), color: BACKGROUNDS[parts.bg] }
+}
+
+/** The animal alone; the markup only ever comes from the app's own drawings. */
+export function AvatarDrawing({ svg }: { svg: string }) {
+  return <svg viewBox="-4 -8 108 108" dangerouslySetInnerHTML={{ __html: svg }} />
 }
 
 export function Avatar({
@@ -35,11 +30,11 @@ export function Avatar({
   offline?: boolean
   checked?: boolean
 }) {
-  const { icon, color } = avatarFor(player)
+  const { svg, color } = avatarFor(player)
   const classes = ['avatar', small && 'small', offline && 'offline'].filter(Boolean).join(' ')
   return (
     <span className={classes} style={{ '--avatar-color': color } as CSSProperties} aria-hidden>
-      {icon}
+      <AvatarDrawing svg={svg} />
       {checked && <span className="avatar-badge">✓</span>}
     </span>
   )
