@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   Navigate,
   useLocation,
@@ -8,6 +8,7 @@ import {
 } from 'react-router-dom'
 import type { GameDefinition } from '../core/game'
 import { myAvatar } from '../core/avatar/mine'
+import { SecretName } from '../core/egg/SecretName'
 import { roomApi, type RoomSnapshot } from '../core/room/api'
 import { useQuery } from '../core/room/useQuery'
 import { useRoomChannel } from '../core/room/useRoomChannel'
@@ -15,6 +16,7 @@ import { errorText } from '../core/rpc'
 import { save } from '../core/storage'
 import { t } from '../core/strings.de'
 import { ensureUserId } from '../core/supabase'
+import { avatarFor } from '../core/ui/Avatar'
 import { ErrorMessage, Notice, Page } from '../core/ui/components'
 import { useConfirm } from '../core/ui/ConfirmDialog'
 import { JoinForm } from '../core/ui/JoinForm'
@@ -27,6 +29,9 @@ import { StandingsContext, type Scores } from '../core/ui/standings'
 import { useAction } from '../core/ui/useAction'
 import { useWakeLock } from '../core/ui/useWakeLock'
 import { findGame } from '../games/registry'
+
+// Only fetched by those who find it.
+const FlappyEgg = lazy(() => import('../core/egg/FlappyEgg'))
 
 export function RoomPage() {
   const params = useParams()
@@ -131,7 +136,7 @@ function RoomView({
   const navigate = useNavigate()
   const location = useLocation()
   // Open rules are a step in the browser's history, so that "back" closes them.
-  const sheet = (location.state as { sheet?: 'rules' | 'standings' } | null)?.sheet
+  const sheet = (location.state as { sheet?: 'rules' | 'standings' | 'egg' } | null)?.sheet
   const [scores, setScores] = useState<Scores | null>(null)
   const { busy, error, run } = useAction(refresh)
   // The question depends on whether a game is running.
@@ -168,10 +173,10 @@ function RoomView({
   return (
     <Page
       title={
-        <>
-          <game.Logo className="title-logo" />
-          {game.name}
-        </>
+        <SecretName
+          name={game.name}
+          onFound={() => navigate(location, { state: { sheet: 'egg' } })}
+        />
       }
     >
       <ErrorMessage>{stale ? t.errors.unknown : ''}</ErrorMessage>
@@ -234,6 +239,15 @@ function RoomView({
         >
           <Scoreboard players={players} scores={scores} userId={userId} />
         </Sheet>
+      )}
+      {sheet === 'egg' && (
+        <Suspense>
+          <FlappyEgg
+            animal={avatarFor(me).svg}
+            color={game.color}
+            onClose={() => navigate(-1)}
+          />
+        </Suspense>
       )}
       {leaveConfirm.dialog}
     </Page>
