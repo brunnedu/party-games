@@ -639,3 +639,81 @@ li > a.game-card:focus-visible {
     transition: none !important;
   }
 }
+
+/* ---- Picking the next game in the lobby ----------------------------------- */
+
+.picker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.picker-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.picker-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.picker-row:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.picker-row[aria-current] {
+  border-color: var(--text);
+}
+
+.picker-art {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  background: var(--game-color, var(--slot));
+  border: 1px solid var(--border);
+}
+
+.picker-art svg {
+  width: 80%;
+  height: 80%;
+}
+
+.picker-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.row > * {
+  flex: 1;
+}
+
+.game-picker .hub-group {
+  font-size: 1.3rem;
+  margin: 4px 0 0;
+}
