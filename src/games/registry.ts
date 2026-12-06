@@ -13,10 +13,11 @@ import { malImposter } from './mal-imposter'
 import { piMalDuume } from './pi-mal-duume'
 import { walter } from './walter'
 import { wavelength } from './wavelength'
+import { werBinIch } from './wer-bin-ich'
 
 /** The sections of the start screen, in the order they are shown. */
 export const GAME_GROUPS = [
-  { id: 'warmUp', games: [wavelength, piMalDuume, eisBisZaeh, justOne, dito] },
+  { id: 'warmUp', games: [wavelength, piMalDuume, eisBisZaeh, justOne, dito, werBinIch] },
   { id: 'bluff', games: [walter, liarsDice, imposter, malImposter] },
   { id: 'teams', games: [extremeActivity, decodo] },
   { id: 'pair', games: [gschmackssach, doppelagent, gspaengschtli] },

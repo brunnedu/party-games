@@ -1,0 +1,78 @@
+.wbi-list,
+.wbi-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wbi-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.wbi-who {
+  flex: 1;
+  /* Long names get the width; the buttons wrap below. */
+  min-width: 10rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.wbi-character {
+  font-family: var(--font-hand);
+  font-size: 1.7rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.wbi-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.wbi-form {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wbi-own {
+  font-family: var(--font-hand);
+  font-size: 2.8rem;
+  font-weight: 600;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.wbi-notes li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.wbi-answer {
+  flex: none;
+  width: 3rem;
+  font-weight: 700;
+}
+
+.wbi-answer.yes {
+  color: var(--good);
+}
+
+.wbi-answer.no {
+  color: var(--bad);
+}
+
+.wbi-question {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

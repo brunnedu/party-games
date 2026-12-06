@@ -31,6 +31,7 @@ I built it in my free time, with the help of [Claude Code](https://claude.com/cl
 | **Liar's Dice** | 2–10 | Bluff about the dice, and know when to call someone else's bluff |
 | **Imposter** | 3–10 | Everyone knows the secret word, except one of you |
 | **Mal-Imposter** | 3–10 | Draw one picture together, a line at a time, while one of you doesn’t know what it is |
+| **Wer bin ich?** | 2–12 | Everyone knows who you are, except you |
 | **Extreme Activity** | 4+ | Two teams explain, act, pose and make noises |
 | **Decodo** | 4–8 | Two teams send secret codes with clues the other side shouldn't crack |
 | **Gschmackssach** | 2 | Rank five things by your taste while the other one guesses your order |

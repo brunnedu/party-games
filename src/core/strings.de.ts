@@ -181,6 +181,9 @@ export const t = {
     doppelagent_word_on_board:
       'Das ist ein Wort auf dem Brett oder ein Teil davon. Wähle einen anderen Hinweis.',
     doppelagent_guess_first: 'Rate zuerst mindestens ein Wort.',
+    werbinich_invalid: 'Die Figur muss 1 bis 60 Zeichen lang sein.',
+    werbinich_changed: 'Gerade hat sich etwas geändert. Prüfe es nochmal.',
+    werbinich_missing: 'Es haben noch nicht alle eine Figur.',
     unknown: 'Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es nochmal.',
   },
 }
