@@ -154,13 +154,13 @@ describe('guessing', () => {
 describe('the betting board', () => {
   const cases: [number, number[]][] = [
     [3, [3, 2, 3]],
-    [4, [4, 3, 3, 4]],
+    [4, [3, 2, 2, 3]],
     [5, [4, 3, 2, 3, 4]],
-    [6, [5, 4, 3, 3, 4, 5]],
+    [6, [4, 3, 2, 2, 3, 4]],
     [7, [5, 4, 3, 2, 3, 4, 5]],
-    [8, [5, 5, 4, 3, 3, 4, 5, 5]],
+    [8, [5, 4, 3, 2, 2, 3, 4, 5]],
     [9, [5, 5, 4, 3, 2, 3, 4, 5, 5]],
-    [10, [5, 5, 5, 4, 3, 3, 4, 5, 5, 5]],
+    [10, [5, 5, 4, 3, 2, 2, 3, 4, 5, 5]],
   ]
   it.each(cases)('pays %i different guesses from the middle outwards', async (n, odds) => {
     const g = await startGame(n)
@@ -177,27 +177,35 @@ describe('the betting board', () => {
     const g = await startGame(4)
     await g.guessAll([50, 50.0, 50, 80])
     const { slots } = await g.state()
-    expect(oddsOf(slots)).toEqual([3, 3])
+    expect(oddsOf(slots)).toEqual([2, 2])
     expect(slots[0].authors.map((a: any) => a.id)).toEqual(g.users.slice(0, 3))
     expect(slots[0].authors[0].name).toBe('Spieler 1')
   })
 })
 
 describe('betting', () => {
-  it('shows bets to everyone and locks them on "Fertig"', async () => {
+  it('keeps bets secret until the result and locks them on "Fertig"', async () => {
     const g = await startGame(3)
     const [a, b] = g.users as [string, string]
     await g.guessAll([10, 20, 30])
     await expect(g.lock(a)).rejects.toThrow('pimal_place_both')
     await g.bet(a, 1, null)
     await expect(g.lock(a)).rejects.toThrow('pimal_place_both')
-    expect((await g.snap(b)).bets).toEqual([
+    expect((await g.snap(a)).bets).toEqual([
       { player_id: a, chip: 1, slot: 1, extra: 0 },
     ])
+    // Others see nothing, not even from a locked player.
+    expect((await g.snap(b)).bets).toEqual([])
     await g.bet(a, 0, 3)
     await g.lock(a)
+    expect((await g.snap(b)).bets).toEqual([])
     await expect(g.bet(a, 1, 1)).rejects.toThrow('pimal_bets_locked')
     expect((await g.state()).phase).toBe('betting')
+    await g.betAndLock(b, 2)
+    await g.betAndLock(g.users[2]!, 3)
+    // After the result, everyone sees all chips.
+    expect((await g.state()).phase).toBe('result')
+    expect((await g.snap(b)).bets).toHaveLength(6)
   })
 
   it('allows only places on the board and points one has', async () => {
@@ -231,8 +239,8 @@ describe('payouts', () => {
     expect(result.winner).toBe(2)
     expect(result.answer).toBe(ANSWER)
     expect(result.source).toContain('example.org')
-    expect(await g.scores()).toEqual({ [a]: 10 + 3 + 10, [b]: 4, [c]: 3 })
-    expect(result.gains[a]).toEqual({ bonus: 3, bets: 10 })
+    expect(await g.scores()).toEqual({ [a]: 10 + 4 + 10, [b]: 4, [c]: 3 })
+    expect(result.gains[a]).toEqual({ bonus: 4, bets: 10 })
     expect(result.gains[c]).toEqual({ bonus: 0, bets: -7 })
   })
 
@@ -242,7 +250,7 @@ describe('payouts', () => {
     await g.guessAll([100, 100, 120])
     for (const user of g.users) await g.betAndLock(user, 2)
     expect((await g.state()).result.winner).toBe(1)
-    expect(await g.scores()).toEqual({ [a]: 3, [b]: 3, [c]: 0 })
+    expect(await g.scores()).toEqual({ [a]: 4, [b]: 4, [c]: 0 })
   })
 
   it('pays 6 to 1 when all guesses are too high, without a bonus', async () => {
@@ -344,8 +352,8 @@ describe('offline players', () => {
     await g.bet(c, 3, 3)
     await g.goOffline(c)
     await g.act(a, 'force')
-    // 90 wins at 3 to 1: two chips make 6, plus a's bonus.
-    expect(await g.scores()).toEqual({ [a]: 3 + 6, [b]: 6 })
+    // 90 wins at 3 to 1: two chips make 6, plus a's bonus of twice the odds.
+    expect(await g.scores()).toEqual({ [a]: 6 + 6, [b]: 6 })
   })
 
   it('needs a guess to go on', async () => {
@@ -392,7 +400,7 @@ describe('joining and leaving', () => {
     expect((await g.snap(a)).bets.every((x: any) => x.player_id !== d)).toBe(true)
     await g.betAndLock(c, 1)
     expect((await g.state()).result.winner).toBe(4)
-    expect(await g.scores()).toEqual({ [a]: 8, [b]: 0, [c]: 0 })
+    expect(await g.scores()).toEqual({ [a]: 6, [b]: 0, [c]: 0 })
   })
 
   it('ends below 3 players, and the open question doesn’t count', async () => {
