@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import type { GameViewProps } from '../../core/game'
 import { roomApi, type Player } from '../../core/room/api'
 import { useQuery } from '../../core/room/useQuery'
+import { useStandings } from '../../core/ui/standings'
 import { errorText } from '../../core/rpc'
 import { t } from '../../core/strings.de'
 import { Avatar } from '../../core/ui/Avatar'
@@ -106,6 +107,7 @@ export function WavelengthGame({ room, players, userId, online, refresh }: GameV
   const reload = () => Promise.all([refresh(), query.refresh()])
   const { busy, error, run } = useAction(reload)
   const snapshot = query.data
+  useStandings(snapshot?.scores ?? null)
   // Kicking and aborting stay valid across rounds, but not past the end.
   const hostConfirm = useConfirm(String(snapshot?.game.phase === 'game_over'))
   // A question about the round is outdated once its action is no longer possible.

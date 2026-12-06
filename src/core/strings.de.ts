@@ -36,6 +36,7 @@ export const t = {
   needPlayers: (n: number) => `Noch ${n} ${n === 1 ? 'Person' : 'Personen'} nötig`,
   waitingForHost: 'Warte, bis der Host das Spiel startet …',
   changeGame: 'Anderes Spiel',
+  standings: 'Rangliste',
   pickGameTitle: 'Nächstes Spiel wählen',
   currentGame: 'Aktuell',
   closePicker: 'Schliessen',
