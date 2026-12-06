@@ -302,8 +302,7 @@
       max(12px, env(safe-area-inset-left));
   }
 
-  .page:has(.doppel) > .page-header,
-  .page:has(.doppel) > h1 {
+  .page:has(.doppel) > .page-header {
     display: none;
   }
 

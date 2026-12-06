@@ -15,15 +15,17 @@ export function Page({
 }) {
   return (
     <main className="page">
-      {home && (
+      {home ? (
+        // One row: the chest (back to the start screen) and the title.
         <header className="page-header">
           <Link to="/" className="home-link" aria-label={t.back}>
             <ChestIcon className="home-icon" />
-            {t.appName}
           </Link>
+          {title && <h1>{title}</h1>}
         </header>
+      ) : (
+        title && <h1>{title}</h1>
       )}
-      {title && <h1>{title}</h1>}
       {children}
     </main>
   )
