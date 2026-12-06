@@ -352,13 +352,6 @@ li > a.game-card:focus-visible {
   height: 68%;
 }
 
-.title-logo {
-  width: 2.6rem;
-  height: 2rem;
-  margin-right: 8px;
-  vertical-align: -0.4rem;
-}
-
 .landing-art {
   align-self: center;
   width: 8rem;
@@ -790,4 +783,39 @@ li > a.game-card:focus-visible {
   width: auto;
   min-height: 0;
   padding-block: 6px;
+}
+
+/* The hidden minigame. */
+.secret-name {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.egg-hint {
+  position: fixed;
+  top: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: var(--text);
+  color: var(--surface);
+  font: 700 1rem 'Nunito', system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.egg-canvas {
+  display: block;
+  width: 100%;
+  max-width: calc(60vh * 340 / 420);
+  aspect-ratio: 340 / 420;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
