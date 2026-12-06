@@ -1,5 +1,5 @@
 // The builder for one's own name and animal.
-import { useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useState, type FormEvent } from 'react'
 import {
   BACKGROUNDS,
   CHOICES,
@@ -8,6 +8,7 @@ import {
   type AvatarParts,
 } from '../avatar/avatar'
 import { drawAnimal } from '../avatar/draw'
+import { load, save } from '../storage'
 import { t } from '../strings.de'
 import { AvatarDrawing } from './Avatar'
 import { ErrorMessage } from './components'
@@ -19,6 +20,7 @@ export function ProfileSheet({
   name: initialName,
   avatar,
   color,
+  locks,
   busy,
   error,
   onSave,
@@ -27,12 +29,19 @@ export function ProfileSheet({
   name: string
   avatar: AvatarParts
   color: string
+  /** Whether a game start will fix these choices. */
+  locks: boolean
   busy: boolean
   error: string
   onSave: (name: string, avatar: string) => void
   onClose: () => void
 }) {
   const formId = useId()
+  // Said once per phone, the first time the builder is open.
+  const [hint] = useState(() => locks && !load('profile-hint'))
+  useEffect(() => {
+    if (hint) save('profile-hint', 'seen')
+  }, [hint])
   const [name, setName] = useState(initialName)
   const [parts, setParts] = useState(avatar)
 
@@ -107,7 +116,7 @@ export function ProfileSheet({
             required
           />
         </label>
-        <p className="muted">{t.profileLocksSoon}</p>
+        {hint && <p className="muted">{t.profileLocksSoon}</p>}
       </form>
     </Sheet>
   )

@@ -43,9 +43,19 @@ describe('profiles', () => {
     await g.start()
     await expect(g.profile(g.host, 'Neu', FOX)).rejects.toThrow('wrong_phase')
     await g.lobby()
-    await expect(g.profile(g.host, 'Neu', FOX)).rejects.toThrow('profile_locked')
+    await expect(g.profile(g.users[1]!, 'Neu', FOX)).rejects.toThrow('profile_locked')
     await t.call(g.host, 'change_game', g.roomId, 'pi-mal-duume')
     await expect(g.profile(g.users[1]!, 'Neu', FOX)).rejects.toThrow('profile_locked')
+  })
+
+  it('never keep the host from changing their own', async () => {
+    const g = await setup()
+    await g.start()
+    // Not in the middle of a game.
+    await expect(g.profile(g.host, 'Neu', FOX)).rejects.toThrow('wrong_phase')
+    await g.lobby()
+    await g.profile(g.host, 'Neu', FOX)
+    expect(await g.player(g.host)).toMatchObject({ name: 'Neu', avatar: FOX })
   })
 
   it('can be freed by the host, until the next game', async () => {

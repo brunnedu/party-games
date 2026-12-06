@@ -16,7 +16,7 @@ export function PlayerList({
   userId: string
   online: ReadonlySet<string> | null
   onKick?: (player: Player) => void
-  /** Shown beside one's own name while it is free to change. */
+  /** Shown beside one's own name while it is free to change; the host's always is. */
   onEdit?: () => void
   /** For the host: shown beside others whose name is fixed. */
   onUnlock?: (player: Player) => void
@@ -34,7 +34,7 @@ export function PlayerList({
             {p.user_id === room.host_id && <span className="tag">{t.host}</span>}
             {!isOnline && <span className="muted">{t.offline}</span>}
             <span className="player-actions">
-              {own && onEdit && !p.locked && (
+              {own && onEdit && (!p.locked || userId === room.host_id) && (
                 <button className="link-button" onClick={onEdit}>
                   {t.editProfile}
                 </button>

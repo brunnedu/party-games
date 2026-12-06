@@ -102,7 +102,6 @@ export function Lobby({
               : undefined
           }
         />
-        {me?.locked && <p className="muted">{t.profileLocked}</p>}
         {isHost ? (
           <button
             className="button"
@@ -117,11 +116,13 @@ export function Lobby({
         <ErrorMessage>{error}</ErrorMessage>
       </section>
       {confirm.dialog}
-      {editing && me && !me.locked && (
+      {editing && me && (isHost || !me.locked) && (
         <ProfileSheet
           name={me.name}
           avatar={parseAvatar(me.avatar) ?? seatAvatar(me.seat_order)}
           color={game.color}
+          // The lock doesn't apply to the host.
+          locks={!isHost}
           busy={busy}
           error={error}
           onSave={saveProfile}
