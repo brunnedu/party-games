@@ -66,7 +66,20 @@ h2 {
   font-size: 1.75rem;
 }
 
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.page-header h1 {
+  font-size: 1.8rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .home-link {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -340,10 +353,10 @@ li > a.game-card:focus-visible {
 }
 
 .title-logo {
-  width: 4rem;
-  height: 3rem;
+  width: 2.6rem;
+  height: 2rem;
   margin-right: 8px;
-  vertical-align: -0.6rem;
+  vertical-align: -0.4rem;
 }
 
 .landing-art {

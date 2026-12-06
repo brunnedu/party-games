@@ -105,13 +105,20 @@
   justify-content: center;
   gap: 2px;
   padding-block: 6px;
+  /* The text is sized by the width of the box, not of the screen. */
+  container-type: inline-size;
+  overflow: hidden;
 }
 
 .secret-strip-word {
+  max-width: 100%;
   font-family: var(--font-hand);
-  font-size: clamp(1.7rem, 8vw, 2.2rem);
+  font-size: clamp(1.3rem, 9vw, 2.2rem);
+  font-size: clamp(1.3rem, 9cqw, 2.2rem);
   font-weight: 600;
   line-height: 1.1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
 .secret-strip-word.imposter {
