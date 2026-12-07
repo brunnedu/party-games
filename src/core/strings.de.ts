@@ -6,6 +6,8 @@ export const t = {
   players: (min: number, max: number) => `${min}–${max} Personen`,
   loading: 'Laden …',
   back: 'Zur Übersicht',
+  groupSize: 'Wie viele seid ihr?',
+  anySize: 'Egal',
 
   createGame: 'Spiel erstellen',
   joinGame: 'Spiel beitreten',

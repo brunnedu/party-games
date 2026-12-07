@@ -16,6 +16,7 @@ export const extremeActivity: GameDefinition = {
   minPlayers: 1,
   maxPlayers: 10,
   playersLabel: s.playersLabel,
+  people: [4, Infinity],
   rejoin: 'anytime',
   rules,
   start: activityApi.start,

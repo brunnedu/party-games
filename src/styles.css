@@ -819,3 +819,24 @@ li > a.game-card:focus-visible {
   -webkit-user-select: none;
   user-select: none;
 }
+
+/* "How many are you?" on the start screen. */
+.group-size {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.group-size select {
+  /* 16px keeps iPhones from zooming in on focus. */
+  font: inherit;
+  font-size: 16px;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 8px;
+}

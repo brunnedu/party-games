@@ -36,6 +36,8 @@ export interface GameDefinition {
   /** Keep in sync with the game_types table, which enforces these. */
   minPlayers: number
   maxPlayers: number
+  /** People who can play, if that differs from the phones: [min, max]. */
+  people?: readonly [number, number]
   /** Replaces the "2–10 Personen" line, if phones and people differ. */
   playersLabel?: string
   /**
