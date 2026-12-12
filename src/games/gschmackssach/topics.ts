@@ -1,6 +1,5 @@
 // The topics ship with the app: they aren't secret. The database only learns
 // their ids.
-import { ANNOYING } from './topics.annoying.de'
 import { DATE } from './topics.date.de'
 import { KNOW } from './topics.know.de'
 import { PERSONAL } from './topics.personal.de'
@@ -11,8 +10,8 @@ export type TopicRow = readonly [
   things: readonly [string, string, string, string, string],
 ]
 
-/** "k": Kennenlernen, "p": Persönlich, "d": Romantik, "n": Was nervt?. Also the first letter of an id. */
-export const SETS = ['k', 'p', 'd', 'n'] as const
+/** "k": Kennenlernen, "p": Persönlich, "d": Romantik. Also the first letter of an id. */
+export const SETS = ['k', 'p', 'd'] as const
 export type TopicSet = (typeof SETS)[number]
 
 export interface Topic {
@@ -30,7 +29,6 @@ export const TOPICS: Record<TopicSet, readonly Topic[]> = {
   k: build('k', KNOW),
   p: build('p', PERSONAL),
   d: build('d', DATE),
-  n: build('n', ANNOYING),
 }
 
 const BY_ID = new Map(SETS.flatMap((set) => TOPICS[set]).map((topic) => [topic.id, topic]))

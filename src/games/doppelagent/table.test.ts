@@ -36,8 +36,13 @@ describe('roles', () => {
     for (const user of ['a', 'b']) {
       expect(mayGiveClue(game(), user)).toBe(true)
       expect(isGiving(game(), user)).toBe(true)
-      expect(mayGuess(game(), user)).toBe(false)
     }
+  })
+
+  it('lets the one who hears a clue guess without waiting', () => {
+    expect([mayGuess(game(), 'a'), mayGuess(game(), 'b')]).toEqual([true, true])
+    const next = game({ giver: 'a' })
+    expect([mayGuess(next, 'a'), mayGuess(next, 'b')]).toEqual([false, true])
   })
 
   it('makes the other one guess, without the own key', () => {

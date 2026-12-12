@@ -42,6 +42,11 @@ export function mayGiveClue(game: Game, userId: string) {
 
 export function mayGuess(game: Game, userId: string) {
   if (game.phase === 'guess') return game.giver !== userId
+  // A clue said aloud isn't marked: the other one guesses right away. Before the
+  // first clue, that is either of them.
+  if (game.phase === 'clue') {
+    return game.giver !== userId && !game.done[seats(game, userId).other]
+  }
   // In sudden death: as long as the other key has words left.
   return game.phase === 'sudden_death' && !game.done[seats(game, userId).other]
 }

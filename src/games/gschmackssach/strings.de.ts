@@ -8,12 +8,11 @@ export const s = {
   playersLabel: '2 Personen',
 
   setsTitle: 'Themen',
-  sets: { k: 'Kennenlernen', p: 'Persönlich', d: 'Romantik', n: 'Was nervt?' } satisfies Record<TopicSet, string>,
+  sets: { k: 'Kennenlernen', p: 'Persönlich', d: 'Romantik' } satisfies Record<TopicSet, string>,
   setsHelp: {
     k: 'Leicht, für alle.',
     p: 'Etwas tiefer: Was dir wichtig ist.',
     d: 'Schöne Momente zu zweit.',
-    n: 'Ärgernisse, das Schlimmste zuoberst.',
   } satisfies Record<TopicSet, string>,
   setsHost: 'Wählt eins oder mehrere.',
   setsGuest: 'Der Host wählt.',
