@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { s } from './strings.de'
 
-/** A clue is either typed, or said aloud and then only marked as given. */
+/** For a typed clue. One that is said aloud needs nothing here. */
 export function ClueForm({
   busy,
   onTyped,
-  onSpoken,
+  partner,
 }: {
   busy: boolean
   onTyped: (word: string, number: number) => void
-  onSpoken: () => void
+  partner: string
 }) {
   const [word, setWord] = useState('')
   const [number, setNumber] = useState('')
@@ -51,15 +51,7 @@ export function ClueForm({
       <button type="submit" className="button" disabled={busy || !ready}>
         {s.send}
       </button>
-      <p className="muted">{s.spokenHelp}</p>
-      <button
-        type="button"
-        className="button secondary doppel-spoken"
-        disabled={busy}
-        onClick={onSpoken}
-      >
-        {s.spoken}
-      </button>
+      <p className="muted">{s.spokenHelp(partner)}</p>
     </form>
   )
 }

@@ -71,7 +71,6 @@ export function stepActions(roomId: string, step: number) {
   return {
     typedClue: (word: string, number: number) =>
       call('clue', { p_word: word, p_number: number }),
-    spokenClue: () => call('clue'),
     guess: (position: number) => call('guess', { p_position: position }),
     stop: () => call('stop'),
   }

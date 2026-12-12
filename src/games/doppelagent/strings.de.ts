@@ -19,10 +19,10 @@ export const s = {
   clueNumber: 'Zahl',
   numberLabel: 'Anzahl gemeinter Wörter',
   send: 'Senden',
-  spoken: 'Mündlich gesagt',
-  spokenHelp: 'Sag den Hinweis zuerst laut, dann tippe auf «Mündlich gesagt».',
+  spokenHelp: (name: string) => `Oder sag ihn einfach laut: ${name} kann dann direkt raten.`,
 
-  waitingForClue: (name: string) => `${name} überlegt sich einen Hinweis …`,
+  waitingForClue: (name: string) =>
+    `${name} gibt den Hinweis. Hast du ihn gehört, rate direkt los.`,
   clueOf: (name: string) => `Hinweis von ${name}`,
   yourOwnClue: 'Dein Hinweis',
   typed: (word: string, n: number) => `${word}, ${n}`,

@@ -259,6 +259,30 @@ describe('guessing', () => {
   })
 })
 
+describe('a clue said aloud', () => {
+  it('needs no tap: the first guess stands for it', async () => {
+    const g = await startGame()
+    // Nobody has given a clue yet: b guesses, so it was a's.
+    await g.guess(g.b, (await g.positions(g.b, 'g'))[0]!)
+    expect(await g.state()).toMatchObject({ phase: 'guess', giver: g.a, turns_left: 9 })
+    expect((await g.snap()).clues).toEqual([{ turn_no: 1, giver: g.a, word: null, number: null }])
+    await g.stop(g.b)
+
+    // Now it is b's clue, so only a may guess.
+    await expect(g.guess(g.b, (await g.positions(g.b, 'g'))[0]!)).rejects.toThrow('wrong_role')
+    await g.guess(g.a, (await g.positions(g.a, 'n'))[0]!)
+    expect(await g.state()).toMatchObject({ phase: 'clue', giver: g.a, turns_left: 7 })
+    expect((await g.snap()).clues).toHaveLength(2)
+  })
+
+  it('leaves nothing behind when the guess is refused', async () => {
+    const g = await startGame()
+    await expect(g.guess(g.b, 26)).rejects.toThrow('invalid_action')
+    expect(await g.state()).toMatchObject({ phase: 'clue', giver: null })
+    expect((await g.snap()).clues).toEqual([])
+  })
+})
+
 describe('the end', () => {
   /** Finds every green word on the key of `giver`, in one turn. */
   async function clearKey(g: Awaited<ReturnType<typeof startGame>>, giver: string) {

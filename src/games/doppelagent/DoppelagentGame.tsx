@@ -78,7 +78,7 @@ export function DoppelagentGame({ room, players, userId, online, refresh }: Game
           key={turn}
           busy={busy}
           onTyped={(word, number) => act(() => actions.typedClue(word, number))}
-          onSpoken={() => act(actions.spokenClue)}
+          partner={partner}
         />
       </section>
     ) : (
@@ -152,7 +152,8 @@ export function DoppelagentGame({ room, players, userId, online, refresh }: Game
 
         <div className="doppel-panel">
           {!over && panel}
-          {guessing && (
+          {/* Before the first clue, only once a word is picked: either may give it. */}
+          {guessing && (game.phase !== 'clue' || game.giver !== null || selected !== null) && (
             <HoldButton
               word={selectedWord}
               disabled={busy}

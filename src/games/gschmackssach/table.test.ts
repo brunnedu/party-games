@@ -53,7 +53,7 @@ describe('topics', () => {
   it('has 40 per set, with ids the database accepts', () => {
     for (const set of SETS) expect(TOPICS[set]).toHaveLength(40)
     expect(new Set(all.map((t) => t.id)).size).toBe(all.length)
-    for (const { id } of all) expect(id).toMatch(/^[kpdn][0-9]{1,3}$/)
+    for (const { id } of all) expect(id).toMatch(/^[kpd][0-9]{1,3}$/)
   })
 
   it('has 5 different, short things each, and no title twice', () => {
