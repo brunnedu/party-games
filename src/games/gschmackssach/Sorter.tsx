@@ -3,20 +3,23 @@ import { s } from './strings.de'
 import type { Slots } from './table'
 import type { Topic } from './topics'
 
-/** The 5 things in the topic's order, tapped one after the other. */
+/** The things to rank in the topic's order, tapped one after the other. */
 export function Sorter({
   topic,
+  things,
   slots,
   onTap,
 }: {
   topic: Topic
+  things: readonly number[]
   slots: Slots
   /** Left out once it is sent. */
   onTap?: (thing: number) => void
 }) {
   return (
     <ul className="gs-things">
-      {topic.things.map((label, thing) => {
+      {things.map((thing) => {
+        const label = topic.things[thing]!
         const at = slots.indexOf(thing)
         const place = at < 0 ? null : at + 1
         return (

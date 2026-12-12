@@ -8,14 +8,18 @@ export const s = {
   playersLabel: '2 Personen',
 
   setsTitle: 'Themen',
-  sets: { k: 'Kennenlernen', p: 'Persönlich', d: 'Romantik' } satisfies Record<TopicSet, string>,
+  sets: { k: 'Kennenlernen', p: 'Persönlich', d: 'Romantik', n: 'Was nervt?' } satisfies Record<TopicSet, string>,
   setsHelp: {
     k: 'Leicht, für alle.',
     p: 'Etwas tiefer: Was dir wichtig ist.',
     d: 'Schöne Momente zu zweit.',
+    n: 'Ärgernisse, das Schlimmste zuoberst.',
   } satisfies Record<TopicSet, string>,
   setsHost: 'Wählt eins oder mehrere.',
   setsGuest: 'Der Host wählt.',
+  sizeTitle: 'Dinge pro Thema',
+  sizes: { 3: '3 Dinge', 5: '5 Dinge' },
+  sizesHelp: { 3: 'Schnell und klar.', 5: 'Kniffliger.' },
 
   round: (n: number) => `Runde ${n} von 10`,
   points: (n: number) => (n === 1 ? '1 Punkt' : `${n} Punkte`),
@@ -54,8 +58,8 @@ export const s = {
   best: 'Am besten gelesen',
   worst: 'Am weitesten daneben',
   allEqual: 'Alle Runden gleich gut',
-  aboutRound: (n: number, name: string | null, points: number) =>
-    `Runde ${n} · ${name === null ? 'dein Geschmack' : `Geschmack von ${name}`} · ${points} von 10`,
+  aboutRound: (n: number, name: string | null, points: number, max: number) =>
+    `Runde ${n} · ${name === null ? 'dein Geschmack' : `Geschmack von ${name}`} · ${points} von ${max}`,
   again: 'Nochmal spielen',
   toLobby: 'Zurück zur Lobby',
   waitingForRematch: 'Der Host kann eine neue Runde starten.',

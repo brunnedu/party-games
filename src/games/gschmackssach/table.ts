@@ -1,10 +1,10 @@
 // The logic behind the screens, without React.
 import type { Round } from './api'
 
-/** The 5 places, each with the thing (0 to 4) tapped into it. */
+/** The 3 or 5 places, each with the thing (0 to 4) tapped into it. */
 export type Slots = readonly (number | null)[]
 
-export const NO_SLOTS: Slots = [null, null, null, null, null]
+export const noSlots = (size: number): Slots => Array<number | null>(size).fill(null)
 
 /**
  * A tap on a thing: it takes the first free place, or gives up the one it has.
@@ -16,7 +16,7 @@ export function tapThing(slots: Slots, thing: number): Slots {
   return slots.map((held, i) => (i === target ? (at >= 0 ? null : thing) : held))
 }
 
-/** The ranking to send, once all 5 places are taken. */
+/** The ranking to send, once all places are taken. */
 export const completeRanking = (slots: Slots): number[] | undefined =>
   slots.every((thing) => thing !== null) ? ([...slots] as number[]) : undefined
 
@@ -24,7 +24,7 @@ export type Hit = 'exact' | 'near' | 'far'
 
 export interface RevealRow {
   thing: number
-  /** 1 to 5, by the subject's own taste. */
+  /** 1 to 3 or 5, by the subject's own taste. */
   place: number
   guessed: number
   hit: Hit

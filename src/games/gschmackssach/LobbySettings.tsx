@@ -57,6 +57,23 @@ export function GschmackssachLobbySettings({ room, userId, refresh }: GameViewPr
         })}
       </div>
       <p className="muted">{isHost ? s.setsHost : s.setsGuest}</p>
+      <h2 id="size-label">{s.sizeTitle}</h2>
+      <div className="gs-sets gs-size" role="group" aria-labelledby="size-label">
+        {([3, 5] as const).map((size) => (
+          <button
+            key={size}
+            type="button"
+            aria-pressed={setup.size === size}
+            disabled={!isHost || busy}
+            onClick={() => void run(() => gschmackssachApi.setSize(room.id, size))}
+          >
+            <span>
+              <strong>{s.sizes[size]}</strong>
+              <span>{s.sizesHelp[size]}</span>
+            </span>
+          </button>
+        ))}
+      </div>
       <ErrorMessage>{error}</ErrorMessage>
     </section>
   )

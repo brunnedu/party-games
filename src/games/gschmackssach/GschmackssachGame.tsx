@@ -14,8 +14,8 @@ import { Reveal } from './Reveal'
 import { Sorter } from './Sorter'
 import { s } from './strings.de'
 import { Summary } from './Summary'
-import { completeRanking, NO_SLOTS, tapThing, totalPoints, type Slots } from './table'
-import { findTopic } from './topics'
+import { completeRanking, noSlots, tapThing, totalPoints, type Slots } from './table'
+import { findTopic, shownThings } from './topics'
 import '../../core/ui/game.css'
 import './gschmackssach.css'
 
@@ -51,7 +51,7 @@ export function GschmackssachGame({ room, players, userId, online, refresh }: Ga
   const ready = game.ready[me]
   const otherReady = game.ready[1 - me]
   const topic = findTopic(snapshot.topic_id)
-  const slots: Slots = own_ranking ?? (picked?.step === step ? picked.slots : NO_SLOTS)
+  const slots: Slots = own_ranking ?? (picked?.step === step ? picked.slots : noSlots(game.size))
   const ranking = completeRanking(slots)
   const revealed = game.phase === 'reveal' ? rounds.at(-1) : undefined
 
@@ -83,6 +83,7 @@ export function GschmackssachGame({ room, players, userId, online, refresh }: Ga
               )}
               <Sorter
                 topic={topic}
+                things={shownThings(game.size)}
                 slots={slots}
                 onTap={
                   ready || busy
@@ -131,7 +132,7 @@ export function GschmackssachGame({ room, players, userId, online, refresh }: Ga
 
         {revealed && topic && (
           <>
-            {revealed.points === 10 && <Confetti key={revealed.round_no} />}
+            {revealed.points === game.size * 2 && <Confetti key={revealed.round_no} />}
             <Reveal topic={topic} round={revealed} mine={mine} partner={partner} />
             {otherReady && !ready && (
               <p className="muted center" role="status">
@@ -154,6 +155,7 @@ export function GschmackssachGame({ room, players, userId, online, refresh }: Ga
             {!game.left_early && <Confetti />}
             <Summary
               rounds={rounds}
+              maxPerRound={game.size * 2}
               leftEarly={game.left_early}
               userId={userId}
               partner={partner}

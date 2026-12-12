@@ -55,7 +55,7 @@ describe('lobby and start', () => {
     ).rejects.toThrow('not_host')
   })
 
-  it('lets only the host choose 1 to 3 sets, "k" by default', async () => {
+  it('lets only the host choose 1 to 4 sets, "k" by default', async () => {
     const room = await createRoom(t, 2, 'gschmackssach')
     const [host, guest] = room.users as [string, string]
     const sets = async () => (await t.call(guest, 'gschmackssach_lobby', room.roomId)).sets
@@ -67,6 +67,7 @@ describe('lobby and start', () => {
     for (const bad of [[], ['x'], ['k', 'k'], ['k', null], null]) {
       await expect(choose(host, bad)).rejects.toThrow('invalid_action')
     }
+    await choose(host, ['k', 'p', 'd', 'n'])
     await choose(host, ['p', 'd'])
     expect(await sets()).toEqual(['p', 'd'])
     expect(await t.call(randomUUID(), 'gschmackssach_lobby', room.roomId)).toBeNull()
@@ -300,5 +301,54 @@ describe('rounds', () => {
     expect(snap.rounds).toHaveLength(1)
     expect(snap.own_ranking).toBeNull()
     expect(await g.status()).toBe('finished')
+  })
+})
+
+describe('3 things per topic', () => {
+  async function three() {
+    const room = await createRoom(t, 2, 'gschmackssach')
+    const [host, guest] = room.users as [string, string]
+    await t.call(host, 'gschmackssach_set_size', room.roomId, 3)
+    await t.call(host, 'gschmackssach_start', room.roomId, deck('k', 12))
+    const rank = (user: string, ranking: number[]) =>
+      t.call(user, 'gschmackssach_rank', room.roomId, 0, ranking)
+    const snap = () => t.call(host, 'gschmackssach_snapshot', room.roomId)
+    return { ...room, host, guest, rank, snap }
+  }
+
+  it('is chosen by the host, 5 by default', async () => {
+    const room = await createRoom(t, 2, 'gschmackssach')
+    const [host, guest] = room.users as [string, string]
+    const lobby = () => t.call(guest, 'gschmackssach_lobby', room.roomId)
+    expect((await lobby()).size).toBe(5)
+    await expect(t.call(guest, 'gschmackssach_set_size', room.roomId, 3)).rejects.toThrow('not_host')
+    for (const bad of [4, null]) {
+      await expect(t.call(host, 'gschmackssach_set_size', room.roomId, bad)).rejects.toThrow(
+        'invalid_action',
+      )
+    }
+    await t.call(host, 'gschmackssach_set_size', room.roomId, 3)
+    expect(await lobby()).toMatchObject({ size: 3, sets: ['k'] })
+    await t.call(host, 'gschmackssach_set_sets', room.roomId, ['d'])
+    expect(await lobby()).toMatchObject({ size: 3, sets: ['d'] })
+  })
+
+  it('wants the first 3 things from both, and scores them', async () => {
+    const g = await three()
+    expect((await g.snap()).game.size).toBe(3)
+    for (const bad of [[0, 1, 2, 3, 4], [0, 1, 3], [0, 1, 1]]) {
+      await expect(g.rank(g.host, bad)).rejects.toThrow('invalid_action')
+    }
+    await g.rank(g.host, [2, 0, 1])
+    await g.rank(g.guest, [2, 0, 1])
+    expect((await g.snap()).rounds[0].points).toBe(6)
+  })
+
+  it('accepts the topics of the annoyances set', async () => {
+    const room = await createRoom(t, 2, 'gschmackssach')
+    const host = room.users[0]!
+    await t.call(host, 'gschmackssach_set_sets', room.roomId, ['n'])
+    await t.call(host, 'gschmackssach_start', room.roomId, deck('n', 10))
+    expect((await t.call(host, 'gschmackssach_snapshot', room.roomId)).topic_id).toBe('n1')
   })
 })
