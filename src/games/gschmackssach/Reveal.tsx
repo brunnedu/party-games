@@ -4,7 +4,7 @@ import { s } from './strings.de'
 import { revealRows } from './table'
 import type { Topic } from './topics'
 
-/** The subject's order from 1 to 5, with the guessed place beside each. */
+/** The subject's order from first to last, with the guessed place beside each. */
 export function Reveal({
   topic,
   round,

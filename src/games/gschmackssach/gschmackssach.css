@@ -269,3 +269,14 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.gs-size {
+  flex-direction: row;
+}
+
+.gs-size button {
+  flex: 1;
+  min-width: 0;
+  justify-content: center;
+  text-align: center;
+}

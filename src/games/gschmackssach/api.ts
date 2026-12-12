@@ -8,6 +8,8 @@ export interface Game {
   /** Counts every new screen. */
   step: number
   player_ids: [string, string]
+  /** How many things are ranked: 3 or 5. */
+  size: number
   /** 1 to 10. */
   round: number
   /** Whose taste it is this round. */
@@ -41,6 +43,7 @@ export interface Snapshot {
 
 export interface LobbySetup {
   sets: TopicSet[]
+  size: number
   /** Ids of topics this room has seen. */
   played: string[]
 }
@@ -52,6 +55,8 @@ export const gschmackssachApi = {
   lobby,
   setSets: (roomId: string, sets: TopicSet[]) =>
     rpc('gschmackssach_set_sets', { p_room_id: roomId, p_sets: sets }),
+  setSize: (roomId: string, size: number) =>
+    rpc('gschmackssach_set_size', { p_room_id: roomId, p_size: size }),
   start: async (roomId: string) => {
     const setup = await lobby(roomId)
     await rpc('gschmackssach_start', {

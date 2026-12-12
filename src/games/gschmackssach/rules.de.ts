@@ -5,7 +5,7 @@ export const rules: Rules = {
   steps: [
     {
       title: 'Sortieren und mitraten',
-      text: 'Jede Runde gibt es ein Thema mit 5 Dingen. Eins sortiert nach dem eigenen Geschmack, das andere rät gleichzeitig diese Reihenfolge. Dann wird getauscht.',
+      text: 'Jede Runde gibt es ein Thema mit 3 oder 5 Dingen, wie der Host wählt. Eins sortiert nach dem eigenen Geschmack, das andere rät gleichzeitig diese Reihenfolge. Dann wird getauscht.',
     },
     {
       title: 'Aufdecken und reden',

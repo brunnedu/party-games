@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import type { Round } from './api'
-import { completeRanking, highlights, NO_SLOTS, revealRows, tapThing, totalPoints } from './table'
-import { buildDeck, findTopic, SETS, TOPICS } from './topics'
+import { completeRanking, highlights, noSlots, revealRows, tapThing, totalPoints } from './table'
+import { buildDeck, findTopic, SETS, shownThings, TOPICS } from './topics'
 
 const round = (round_no: number, points: number) => ({ round_no, points }) as Round
 
 describe('tapping the order', () => {
   it('numbers things in the order tapped, and a second tap removes the number', () => {
-    let slots = [3, 1, 4].reduce(tapThing, NO_SLOTS)
+    let slots = [3, 1, 4].reduce(tapThing, noSlots(5))
     expect(slots).toEqual([3, 1, 4, null, null])
     slots = tapThing(slots, 1)
     expect(slots).toEqual([3, null, 4, null, null])
@@ -15,6 +15,13 @@ describe('tapping the order', () => {
     expect(slots).toEqual([3, 0, 4, null, null])
     expect(completeRanking(slots)).toBeUndefined()
     expect(completeRanking([1, 2].reduce(tapThing, slots))).toEqual([3, 0, 4, 1, 2])
+  })
+})
+
+describe('3 of the 5 things', () => {
+  it('are the first 3', () => {
+    expect(shownThings(3)).toEqual([0, 1, 2])
+    expect(shownThings(5)).toEqual([0, 1, 2, 3, 4])
   })
 })
 
@@ -46,7 +53,7 @@ describe('topics', () => {
   it('has 40 per set, with ids the database accepts', () => {
     for (const set of SETS) expect(TOPICS[set]).toHaveLength(40)
     expect(new Set(all.map((t) => t.id)).size).toBe(all.length)
-    for (const { id } of all) expect(id).toMatch(/^[kpd][0-9]{1,3}$/)
+    for (const { id } of all) expect(id).toMatch(/^[kpdn][0-9]{1,3}$/)
   })
 
   it('has 5 different, short things each, and no title twice', () => {
