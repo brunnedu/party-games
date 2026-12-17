@@ -1,0 +1,53 @@
+.tg {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The water gets darker with each depth. */
+.tg-depth {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: #cfe6ea;
+}
+
+.tg-level-2 .tg-depth {
+  background: #4e7f92;
+  color: #fff;
+}
+
+.tg-level-3 .tg-depth {
+  background: #24485a;
+  color: #fff;
+}
+
+.tg-option {
+  width: 100%;
+  min-height: 72px;
+  padding: 12px;
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.tg-question {
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.tg-time {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+}
+
+.tg-hint {
+  font-size: 0.85rem;
+}

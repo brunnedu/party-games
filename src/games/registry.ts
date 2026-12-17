@@ -11,6 +11,7 @@ import { justOne } from './just-one'
 import { liarsDice } from './liars-dice'
 import { malImposter } from './mal-imposter'
 import { piMalDuume } from './pi-mal-duume'
+import { tueefgang } from './tueefgang'
 import { walter } from './walter'
 import { wavelength } from './wavelength'
 import { werBinIch } from './wer-bin-ich'
@@ -20,7 +21,7 @@ export const GAME_GROUPS = [
   { id: 'warmUp', games: [wavelength, piMalDuume, eisBisZaeh, justOne, dito, werBinIch] },
   { id: 'bluff', games: [walter, liarsDice, imposter, malImposter] },
   { id: 'teams', games: [extremeActivity, decodo] },
-  { id: 'pair', games: [gschmackssach, doppelagent, gspaengschtli] },
+  { id: 'pair', games: [gschmackssach, tueefgang, doppelagent, gspaengschtli] },
 ] as const
 
 export const GAMES: readonly GameDefinition[] = GAME_GROUPS.flatMap(
