@@ -35,6 +35,7 @@ I built it in my free time, with the help of [Claude Code](https://claude.com/cl
 | **Extreme Activity** | 4+ | Two teams explain, act, pose and make noises |
 | **Decodo** | 4–8 | Two teams send secret codes with clues the other side shouldn't crack |
 | **Gschmackssach** | 2 | Rank five things by your taste while the other one guesses your order |
+| **Tüüfgang** | 2 | Get to know each other with questions that go from light to deep |
 | **Doppelagent** | 2 | Find all the agents together with one-word clues, and steer clear of the assassins |
 | **Gspängschtli** | 2 | Bluff with good and bad ghosts that only their owner can tell apart |
 
