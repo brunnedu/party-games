@@ -27,6 +27,7 @@ I built it in my free time, with the help of [Claude Code](https://claude.com/cl
 | **Eis bis Zäh** | 3–10 | Answer to match your secret number, so the captain can put everyone in order |
 | **Just One** | 3–10 | Give one-word clues to help one player guess, but matching clues cancel out |
 | **Dito!** | 3–10 | Write what the others write too, because only shared answers score |
+| **Werwolf** | 5–12 | The village sleeps and the wolves hunt: find the werewolves among you, with the app as narrator |
 | **Der wahre Walter** | 3–10 | Fake your friend's answer so well that the others fall for it |
 | **Liar's Dice** | 2–10 | Bluff about the dice, and know when to call someone else's bluff |
 | **Imposter** | 3–10 | Everyone knows the secret word, except one of you |

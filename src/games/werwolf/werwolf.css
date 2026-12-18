@@ -1,0 +1,207 @@
+.ww {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---- Role reveal ---- */
+
+.ww-role {
+  width: 100%;
+  min-height: 200px;
+  justify-content: center;
+  align-items: center;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ww-role-icon {
+  font-size: 2.5rem;
+}
+
+.ww-role-name {
+  font-family: var(--font-hand);
+  font-size: 2.4rem;
+}
+
+.ww-role-name.werewolf {
+  color: #a53a2d;
+}
+
+/* ---- The village ---- */
+
+.ww-board,
+.ww-log,
+.ww-vote {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ww-board li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ww-board li.dead .ww-board-name {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+.ww-board-name {
+  flex: 1;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ww-event {
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  text-align: center;
+  font-weight: 700;
+}
+
+.ww-vote-option {
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: 2px solid var(--border-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Lobby settings ---- */
+
+.ww-roles {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ww-roles button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.ww-roles button[aria-pressed='true'] {
+  border-color: var(--border-strong);
+  background: var(--warn-bg);
+}
+
+.ww-roles button span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.ww-roles button span:last-child span {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.ww-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-strong);
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* ---- The night: a dark screen over everything, so that closed eyes stay closed ---- */
+
+.ww-night {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px 20px;
+  overflow-y: auto;
+  background: #070b16;
+  color: #8e98c0;
+  text-align: center;
+}
+
+.ww-night h2 {
+  font-family: var(--font-hand);
+  color: #b4bde6;
+}
+
+.ww-moon {
+  font-size: 2.5rem;
+  opacity: 0.5;
+}
+
+.ww-night button {
+  min-height: 52px;
+  padding: 8px 18px;
+  border: 2px solid #34406a;
+  border-radius: 10px;
+  background: #151c36;
+  color: #c9d1f5;
+  font: inherit;
+  font-weight: 700;
+}
+
+.ww-night button[aria-pressed='true'] {
+  border-color: #8e98c0;
+  background: #2a3566;
+}
+
+.ww-pick {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(360px, 100%);
+}
+
+.ww-pick button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.ww-pick button span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #8e98c0;
+}
+
+.ww-answer {
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  color: #e3e8ff;
+}
+
+.ww-dim {
+  opacity: 0.7;
+}
