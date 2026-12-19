@@ -232,8 +232,8 @@ describe('Just One rules', () => {
     const secret = await g.word()
     await g.act(a, 'accept_word')
     await g.act(a, 'submit_clue', secret.toUpperCase())
-    await g.act(b, 'submit_clue', 'Hunde')
-    await g.act(c, 'submit_clue', 'Hund')
+    await g.act(b, 'submit_clue', 'Zzyzx')
+    await g.act(c, 'submit_clue', 'Zzyzy')
     const find = async (u: string) => (await g.snap(a)).clues.find((x: any) => x.player_id === u)
     expect((await find(a)).auto_cancelled).toBe(true)
     await g.act(a, 'toggle_clue', b)
@@ -247,7 +247,7 @@ describe('Just One rules', () => {
     await g.act(b, 'toggle_clue', c)
     await g.act(b, 'confirm_review')
     await g.act(c, 'confirm_review')
-    expect((await g.snap(guesser)).clues.map((x: any) => x.clue)).toEqual(['Hund'])
+    expect((await g.snap(guesser)).clues.map((x: any) => x.clue)).toEqual(['Zzyzy'])
   })
 
   it('lets the host end the review alone', async () => {
