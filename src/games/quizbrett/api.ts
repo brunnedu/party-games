@@ -81,7 +81,17 @@ export const quizbrettApi = {
   setTeamName: (roomId: string, team: Team, name: string) =>
     rpc('quizbrett_set_team_name', { p_room_id: roomId, p_team: team, p_name: name }),
   start: (roomId: string) => rpc('quizbrett_start', { p_room_id: roomId }),
-  snapshot: (roomId: string) => rpc<Snapshot | null>('quizbrett_snapshot', { p_room_id: roomId }),
+  snapshot: async (roomId: string) => {
+    const sent = Date.now()
+    const snapshot = await rpc<Snapshot | null>('quizbrett_snapshot', { p_room_id: roomId })
+    // The database worked out the time left about half a round trip after we
+    // asked; this much has passed since, and a running timer keeps going.
+    if (snapshot?.game.timer.running) {
+      const { timer } = snapshot.game
+      timer.left_ms = Math.max(0, timer.left_ms - (Date.now() - sent) / 2)
+    }
+    return snapshot
+  },
 }
 
 /** In-game actions, bound to one room and screen. */
