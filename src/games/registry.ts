@@ -11,6 +11,7 @@ import { justOne } from './just-one'
 import { liarsDice } from './liars-dice'
 import { malImposter } from './mal-imposter'
 import { piMalDuume } from './pi-mal-duume'
+import { quizbrett } from './quizbrett'
 import { tueefgang } from './tueefgang'
 import { werwolf } from './werwolf'
 import { walter } from './walter'
@@ -21,7 +22,7 @@ import { werBinIch } from './wer-bin-ich'
 export const GAME_GROUPS = [
   { id: 'warmUp', games: [wavelength, piMalDuume, eisBisZaeh, justOne, dito, werBinIch] },
   { id: 'bluff', games: [werwolf, walter, liarsDice, imposter, malImposter] },
-  { id: 'teams', games: [extremeActivity, decodo] },
+  { id: 'teams', games: [quizbrett, extremeActivity, decodo] },
   { id: 'pair', games: [gschmackssach, tueefgang, doppelagent, gspaengschtli] },
 ] as const
 
