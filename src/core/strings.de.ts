@@ -186,6 +186,9 @@ export const t = {
     werbinich_invalid: 'Die Figur muss 1 bis 60 Zeichen lang sein.',
     werbinich_changed: 'Gerade hat sich etwas geändert. Prüfe es nochmal.',
     werbinich_missing: 'Es haben noch nicht alle eine Figur.',
+    quizbrett_invalid_config: 'Diese Config hat nicht das richtige Format.',
+    quizbrett_not_ready:
+      'Es braucht Fragen, mindestens ein Handy pro Team und einen Bildschirm oder eine Spielleitung.',
     unknown: 'Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es nochmal.',
   },
 }
