@@ -4,6 +4,7 @@ import { CATEGORIES_DE } from '../src/games/imposter/words.de.ts'
 import { ALL_WORDS_DE } from '../src/games/just-one/words.de.ts'
 import { DRAW_WORDS_DE } from '../src/games/mal-imposter/words.de.ts'
 import { SENTENCES_DE } from '../src/games/walter/sentences.de.ts'
+import { QUESTIONS_DE as FLUNKER_QUESTIONS_DE } from '../src/games/flunker/questions.de.ts'
 import { QUESTIONS_DE } from '../src/games/pi-mal-duume/questions.de.ts'
 import { PAIRS_DE } from '../src/games/wavelength/pairs.de.ts'
 
@@ -100,6 +101,22 @@ export function pimalQuestionsSql(): string {
   ].join('\n')
 }
 
+/** The same for the questions of "Flunker". */
+export function flunkerQuestionsSql(): string {
+  const rows = FLUNKER_QUESTIONS_DE.map(([id, question, answer, variants, decoys, fact, article]) => {
+    const source = `https://de.wikipedia.org/wiki/${encodeURIComponent(article.replaceAll(' ', '_'))}`
+    const list = (items: readonly string[]) => `array[${items.map(quote).join(', ')}]::text[]`
+    return `  (${id}, ${quote(question)}, ${quote(answer)}, ${list(variants)}, ${list(decoys)}, ${quote(fact)}, ${quote(source)})`
+  }).join(',\n')
+  return [
+    '-- Generated from src/games/flunker/questions.de.ts by `npm run words`. Do not edit.',
+    'delete from private.flunker_questions;',
+    'insert into private.flunker_questions (id, question, answer, variants, decoys, fact, source) values',
+    `${rows};`,
+    '',
+  ].join('\n')
+}
+
 /** The same for the secret words of "Mal-Imposter". */
 export function malImposterWordsSql(): string {
   const rows = Object.entries(DRAW_WORDS_DE)
@@ -124,4 +141,5 @@ export const WORD_MIGRATIONS = {
   dito_cards: ditoCardsSql,
   decodo_words: decodoWordsSql,
   pimal_questions: pimalQuestionsSql,
+  flunker_questions: flunkerQuestionsSql,
 }

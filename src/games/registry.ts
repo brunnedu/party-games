@@ -4,6 +4,7 @@ import { dito } from './dito'
 import { doppelagent } from './doppelagent'
 import { eisBisZaeh } from './eis-bis-zaeh'
 import { extremeActivity } from './extreme-activity'
+import { flunker } from './flunker'
 import { gschmackssach } from './gschmackssach'
 import { gspaengschtli } from './gspaengschtli'
 import { imposter } from './imposter'
@@ -21,7 +22,7 @@ import { werBinIch } from './wer-bin-ich'
 /** The sections of the start screen, in the order they are shown. */
 export const GAME_GROUPS = [
   { id: 'warmUp', games: [wavelength, piMalDuume, eisBisZaeh, justOne, dito, werBinIch] },
-  { id: 'bluff', games: [werwolf, walter, liarsDice, imposter, malImposter] },
+  { id: 'bluff', games: [werwolf, flunker, walter, liarsDice, imposter, malImposter] },
   { id: 'teams', games: [quizbrett, extremeActivity, decodo] },
   { id: 'pair', games: [gschmackssach, tueefgang, doppelagent, gspaengschtli] },
 ] as const

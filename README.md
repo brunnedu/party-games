@@ -29,6 +29,7 @@ I built it in my free time, with the help of [Claude Code](https://claude.com/cl
 | **Dito!** | 3–10 | Write what the others write too, because only shared answers score |
 | **Quizbrett** | 3–12 devices | A quiz board for two teams: a screen, an optional gamemaster and one phone per team that writes secret answers, uncovered together; questions come from a config file |
 | **Werwolf** | 5–12 | The village sleeps and the wolves hunt: find the werewolves among you, with the app as narrator |
+| **Flunker** | 3–12 | Invent a believable fake answer for a sentence with a blank, then spot the true one among everyone's fakes |
 | **Der wahre Walter** | 3–10 | Fake your friend's answer so well that the others fall for it |
 | **Liar's Dice** | 2–10 | Bluff about the dice, and know when to call someone else's bluff |
 | **Imposter** | 3–10 | Everyone knows the secret word, except one of you |
