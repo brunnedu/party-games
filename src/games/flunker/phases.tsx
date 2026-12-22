@@ -67,7 +67,8 @@ export function QuestionCard({ question }: { question: string }) {
 
 const joinNames = (people: { name: string }[]) => people.map((p) => p.name).join(', ')
 
-export function Writing({ snapshot, players, playerOf, isHost, actions, busy, run, error }: PhaseProps) {
+export function Writing(props: PhaseProps) {
+  const { snapshot, players, playerOf, isHost, actions, busy, run, confirmThen, error } = props
   const { game, own_fake } = snapshot
   const [text, setText] = useState(own_fake ?? '')
   const value = text.trim().replace(/\s+/g, ' ')
@@ -80,6 +81,16 @@ export function Writing({ snapshot, players, playerOf, isHost, actions, busy, ru
 
   return (
     <>
+      {isHost && (
+        <button
+          type="button"
+          className="link-button"
+          disabled={busy}
+          onClick={() => confirmThen(s.confirmReplace, actions.replace)}
+        >
+          {s.knownQuestion}
+        </button>
+      )}
       <form className="card stack" onSubmit={submit}>
         <h2>{s.writeTitle}</h2>
         <p className="muted">{s.writeHelp}</p>
@@ -207,7 +218,6 @@ export function Reveal(props: PhaseProps) {
   const shown = cards
     .filter((c) => c.shown)
     .sort((a, b) => (a.pos ?? 0) - (b.pos ?? 0))
-  const hidden = game.card_count - shown.length
   const last = game.round_no >= game.rounds_total
   const gains = Object.entries(result?.gains ?? {})
     .map(([id, gain]) => ({ id, ...gain }))
@@ -227,22 +237,6 @@ export function Reveal(props: PhaseProps) {
             />
           ))}
         </ol>
-        {hidden > 0 && (
-          <>
-            <p className="muted center">{s.hiddenCards(hidden)}</p>
-            {isHost ? (
-              <button
-                className="button"
-                disabled={busy}
-                onClick={() => run(() => actions.reveal(game.revealed))}
-              >
-                {hidden === 1 ? s.revealLast : s.revealNext}
-              </button>
-            ) : (
-              <p className="muted center">{s.waitingForHost}</p>
-            )}
-          </>
-        )}
       </section>
 
       {result && (

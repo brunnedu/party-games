@@ -17,9 +17,6 @@ export interface Game {
   double: boolean
   /** Who has written a fake, or voted. */
   done_ids: string[]
-  /** How many cards are showing in the reveal. */
-  revealed: number
-  card_count: number
 }
 
 export interface Person {
@@ -100,8 +97,6 @@ export function stepActions(roomId: string, step: number) {
     write: (text: string) => call('write', { p_text: text }),
     vote: (card: number) => call('vote', { p_card: card }),
     next: () => call('next'),
-    /** How many cards the caller sees, against a double tap. */
-    reveal: (revealed: number) => call('reveal', { p_revealed: revealed }),
     replace: () => call('replace'),
   }
 }

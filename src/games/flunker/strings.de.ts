@@ -34,10 +34,6 @@ export const s = {
   toReveal: 'Weiter zur Auflösung',
 
   revealTitle: 'Die Auflösung',
-  revealNext: 'Nächste Antwort aufdecken',
-  revealLast: 'Die richtige Antwort aufdecken',
-  hiddenCards: (n: number) => (n === 1 ? 'Noch 1 Antwort verdeckt' : `Noch ${n} Antworten verdeckt`),
-  waitingForHost: 'Der Host deckt die Antworten auf.',
   realAnswer: 'Die richtige Antwort',
   writtenBy: (names: string) => `Von ${names}`,
   madeUp: 'Vom Spiel erfunden',
@@ -58,6 +54,7 @@ export const s = {
 
   hostTools: 'Host-Optionen',
   replace: 'Frage ersetzen',
+  knownQuestion: 'Schon bekannt? Andere Frage',
   confirmReplace: {
     title: 'Frage ersetzen?',
     text: 'Es kommt eine andere Frage. Was bisher geschrieben wurde, geht verloren.',
