@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { roomApi } from '../../core/room/api'
 import { Controls } from './Controls'
 import { quizbrettApi } from './api'
@@ -46,14 +46,34 @@ export function Tv(props: ViewProps & { hasGm: boolean; onChangeRole: () => void
 
   const estimate = game.phase === 'solution' ? estimateResult(game) : null
 
+  // The screen never scrolls: when a long question or answer does not fit, all
+  // the big type shrinks (through --fit) until it does.
+  const main = useRef<HTMLElement>(null)
+  const content = JSON.stringify([game.phase, game.step, game.answers, q?.text, q?.answer])
+  useLayoutEffect(() => {
+    const el = main.current
+    if (!el) return
+    const fit = () => {
+      let scale = 1
+      el.style.setProperty('--fit', '1')
+      while (el.scrollHeight > el.clientHeight + 1 && scale > 0.25) {
+        scale *= 0.92
+        el.style.setProperty('--fit', String(scale))
+      }
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [content, hasGm])
+
   return (
-    <div className="qb-tv">
+    <div className={`qb-tv${game.phase === 'board' || game.phase === 'over' ? '' : ' compact'}`}>
       <header className="qb-tv-head">
         <h1>{game.title}</h1>
         <Scoreboard game={game} big />
       </header>
 
-      <main className="qb-tv-main">
+      <main className="qb-tv-main" ref={main}>
         {game.phase === 'board' && (
           <>
             <BoardGrid

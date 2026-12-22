@@ -26,7 +26,10 @@ export const fmt = formatNumber
 export function useCountdown(timer: Game['timer']): number {
   const [received, setReceived] = useState(() => ({ timer, at: Date.now() }))
   const [now, setNow] = useState(() => Date.now())
-  if (received.timer !== timer) setReceived({ timer, at: now })
+  // The moment of arrival is read from the clock, not from `now`: that only
+  // ticks while the timer runs, so after a pause it is stale, and a timer that
+  // starts would jump down by the length of the pause until the next snapshot.
+  if (received.timer !== timer) setReceived({ timer, at: Date.now() })
   useEffect(() => {
     if (!timer.running) return
     const id = setInterval(() => setNow(Date.now()), 250)

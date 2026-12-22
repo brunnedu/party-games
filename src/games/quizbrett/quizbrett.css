@@ -407,7 +407,7 @@
   flex-direction: column;
   gap: 2vh;
   padding: 2.5vh 3vw;
-  overflow-y: auto;
+  overflow: hidden;
   background: #0d1226;
   color: #f4f1e6;
 }
@@ -426,9 +426,13 @@
   color: #f2c94c;
 }
 
+/* --fit (set by the screen) shrinks the big type when the content is long. */
 .qb-tv-main {
+  --fit: 1;
   display: flex;
   flex: 1;
+  min-height: 0;
+  overflow: hidden;
   flex-direction: column;
   justify-content: center;
   gap: 3vh;
@@ -480,13 +484,13 @@
 }
 
 .qb-board.big .qb-cat {
-  min-height: 9vh;
-  font-size: max(32px, 2vw);
+  min-height: calc(9vh * var(--fit));
+  font-size: calc(max(32px, 2vw) * var(--fit));
 }
 
 .qb-board.big .qb-cell {
-  min-height: 11vh;
-  font-size: max(32px, 3.6vw);
+  min-height: calc(11vh * var(--fit));
+  font-size: calc(max(32px, 3.6vw) * var(--fit));
 }
 
 .qb-tv .qb-cell.done {
@@ -501,7 +505,7 @@
 }
 
 .qb-hint.big {
-  font-size: max(24px, 1.8vw);
+  font-size: calc(max(24px, 1.8vw) * var(--fit));
   text-align: center;
 }
 
@@ -511,26 +515,26 @@
 }
 
 .qb-question.big .qb-question-head {
-  font-size: max(24px, 1.8vw);
+  font-size: calc(max(24px, 1.8vw) * var(--fit));
 }
 
 .qb-question.big .qb-question-text {
-  font-size: max(48px, 4.2vw);
+  font-size: calc(max(48px, 4.2vw) * var(--fit));
   line-height: 1.2;
 }
 
 .qb-question.big .qb-unit,
 .qb-question.big .qb-rule {
-  font-size: max(24px, 1.8vw);
+  font-size: calc(max(24px, 1.8vw) * var(--fit));
 }
 
 .qb-timer.big {
   align-self: center;
-  font-size: max(6rem, 9vw);
+  font-size: calc(max(6rem, 9vw) * var(--fit));
 }
 
 .qb-timer.big .qb-timer-up {
-  font-size: max(1.4rem, 2vw);
+  font-size: calc(max(1.4rem, 2vw) * var(--fit));
 }
 
 .qb-tv .qb-timer.low .qb-timer-digits,
@@ -561,12 +565,12 @@
 }
 
 .qb-answers.big .qb-answer-team {
-  font-size: max(24px, 1.8vw);
+  font-size: calc(max(24px, 1.8vw) * var(--fit));
   color: #c3caea;
 }
 
 .qb-answers.big .qb-answer-text {
-  font-size: max(48px, 3.6vw);
+  font-size: calc(max(48px, 3.6vw) * var(--fit));
 }
 
 .qb-solution.big {
@@ -576,11 +580,11 @@
 
 .qb-solution.big .qb-solution-label,
 .qb-solution.big .qb-tolerance {
-  font-size: max(24px, 1.8vw);
+  font-size: calc(max(24px, 1.8vw) * var(--fit));
 }
 
 .qb-solution.big .qb-solution-text {
-  font-size: max(48px, 4vw);
+  font-size: calc(max(48px, 4vw) * var(--fit));
 }
 
 .qb-tv .qb-final {
@@ -589,17 +593,17 @@
 }
 
 .qb-tv .qb-final h2 {
-  font-size: max(2.4rem, 3vw);
+  font-size: calc(max(2.4rem, 3vw) * var(--fit));
   color: #f2c94c;
 }
 
 .qb-tv .qb-winner {
-  font-size: max(3rem, 4.4vw);
+  font-size: calc(max(3rem, 4.4vw) * var(--fit));
 }
 
 .qb-tv .qb-table {
   max-width: 60vw;
-  font-size: max(24px, 1.8vw);
+  font-size: calc(max(24px, 1.8vw) * var(--fit));
 }
 
 .qb-tv .qb-table th,
@@ -608,6 +612,9 @@
 }
 
 .qb-tv-controls {
+  flex: none;
+  max-height: 42vh;
+  overflow-y: auto;
   padding: 12px;
   border-radius: 12px;
   background: var(--surface);
@@ -616,6 +623,46 @@
 
 .qb-tv-controls .qb-board {
   display: none;
+}
+
+/* During a question the head shrinks to a strip, to leave room for the text. */
+.qb-tv.compact {
+  gap: 1.2vh;
+}
+
+.qb-tv.compact .qb-tv-head h1 {
+  font-size: max(1.6rem, 2vw);
+}
+
+.qb-tv.compact .qb-scores.big .qb-team {
+  padding: 4px 14px;
+}
+
+.qb-tv.compact .qb-scores.big .qb-team-name {
+  font-size: max(1rem, 1.3vw);
+}
+
+.qb-tv.compact .qb-scores.big .qb-team-score {
+  font-size: max(1.8rem, 2.6vw);
+}
+
+/* The judging panel is two columns here: one team on each side. */
+.qb-tv-controls .stack {
+  gap: 8px;
+}
+
+.qb-tv-controls .qb-judge {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+}
+
+.qb-tv-controls .qb-judge h3 {
+  display: none;
+}
+
+.qb-tv-controls .qb-judge > :not(.qb-judge-row) {
+  grid-column: 1 / -1;
 }
 
 .qb-tv-corner {
