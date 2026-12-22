@@ -1,0 +1,174 @@
+/* Two classes, to win over ".tabs". */
+.tabs.lock-makers {
+  grid-template-columns: 1fr;
+}
+
+.lock-peg {
+  display: block;
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+
+.lock-peg path {
+  stroke: var(--text);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.lock-color-0 { fill: #c0392b; }
+.lock-color-1 { fill: #2e6da4; }
+.lock-color-2 { fill: #3d7a3b; }
+.lock-color-3 { fill: #f4c430; }
+.lock-color-4 { fill: #7b4b9a; }
+.lock-color-5 { fill: #e67e22; }
+
+.lock-code {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.lock-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.lock-slots,
+.lock-palette {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lock-slot,
+.lock-palette button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: none;
+}
+
+.lock-slot {
+  width: 48px;
+  height: 48px;
+  background: var(--slot);
+  border: 2px dashed var(--border-strong);
+}
+
+/* An empty place is disabled, but should not look faded. */
+.lock-slot:disabled {
+  opacity: 1;
+}
+
+.lock-slot:not(:disabled) {
+  border-style: solid;
+}
+
+.lock-palette {
+  gap: clamp(4px, 2vw, 10px);
+}
+
+.lock-palette button {
+  width: 44px;
+  height: 44px;
+}
+
+.lock-palette .lock-peg,
+.lock-slot .lock-peg {
+  width: 40px;
+  height: 40px;
+}
+
+.lock-guesses,
+.lock-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lock-guesses li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lock-guesses li > .muted {
+  width: 1.8rem;
+  text-align: right;
+}
+
+.lock-hints {
+  display: inline-grid;
+  grid-template-columns: repeat(2, 12px);
+  gap: 3px;
+}
+
+.lock-hints span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--slot);
+}
+
+.lock-hints span.exact {
+  background: var(--text);
+}
+
+.lock-hints span.near {
+  background: #fff;
+  border: 2px solid var(--text);
+}
+
+.lock-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.lock-legend .lock-hints {
+  grid-template-columns: 12px;
+}
+
+.lock-answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.lock-list > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+
+.lock-who {
+  flex: 1;
+  min-width: 8rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.lock-best {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lock-list details {
+  flex-basis: 100%;
+}
