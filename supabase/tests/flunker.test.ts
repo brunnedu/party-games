@@ -30,22 +30,11 @@ async function startGame(n = 4, rounds?: number) {
   const vote = async (user: string, card: number) =>
     t.call(user, 'flunker_vote', roomId, await step(), card)
   const next = async (user = host) => t.call(user, 'flunker_next', roomId, await step())
-  const reveal = async (user = host) => {
-    const s = await state()
-    return t.call(user, 'flunker_reveal', roomId, s.step, s.revealed)
-  }
-  const revealAll = async () => {
-    for (;;) {
-      const s = await state()
-      if (s.revealed >= s.cards.length) return
-      await reveal()
-    }
-  }
   /** Index of the card with this text. */
   const cardOf = async (text: string) =>
     ((await state()).cards as { text: string }[]).findIndex((c) => c.text === text)
   const scores = async () => (await snap(host)).scores as Record<string, number>
-  return { ...room, host, state, step, snap, write, vote, next, reveal, revealAll, cardOf, scores }
+  return { ...room, host, state, step, snap, write, vote, next, cardOf, scores }
 }
 
 describe('lobby', () => {
@@ -190,7 +179,7 @@ describe('voting and scoring', () => {
     expect(snap.result).toBeNull()
   })
 
-  it('reveals the least voted cards first and the answer last, with the points at the end', async () => {
+  it('shows everything at once, the answer first and the most voted fakes next', async () => {
     const g = await toVoting(4)
     const [a, b, c, d] = g.users
     const real = await g.cardOf('Wombat')
@@ -202,19 +191,12 @@ describe('voting and scoring', () => {
     expect((await g.state()).phase).toBe('reveal')
 
     const order = (await g.state()).reveal_order as number[]
-    expect(order[order.length - 1]).toBe(real)
+    expect(order[0]).toBe(real)
     const cards = (await g.state()).cards as any[]
-    expect(cards[order[order.length - 2]!].text).toBe('Dachs')
+    expect(cards[order[1]!].text).toBe('Dachs')
 
-    // Cards show one at a time.
-    expect((await g.snap(a!)).cards.filter((x: any) => x.shown)).toHaveLength(0)
-    await g.reveal()
-    const shown = (await g.snap(c!)).cards.filter((x: any) => x.shown)
-    expect(shown).toHaveLength(1)
-    expect(await g.scores()).toEqual({})
-
-    await g.revealAll()
-    const snap = await g.snap(a!)
+    const snap = await g.snap(c!)
+    expect(snap.cards.every((x: any) => x.shown)).toBe(true)
     expect(snap.result.fact).toMatch(/^Fakt /)
     const sc = await g.scores()
     expect(sc[a!]).toBe(1000 + 1000) // right vote, plus two votes for Dachs
@@ -238,7 +220,6 @@ describe('voting and scoring', () => {
     await g.vote(c!, await g.cardOf('Dachs'))
     await g.vote(a!, house)
     await g.vote(b!, house)
-    await g.revealAll()
     const sc = await g.scores()
     expect(sc[a!]).toBe(500)
     expect(sc[b!]).toBe(500)
@@ -253,7 +234,6 @@ describe('voting and scoring', () => {
       for (const [i, u] of g.users.entries()) await g.write(u, text[i]!)
       const real = await g.cardOf('Wombat')
       for (const u of [a!, b!, c!]) await g.vote(u, real)
-      await g.revealAll()
     }
     await play()
     expect((await g.scores())[a!]).toBe(1000)
@@ -268,40 +248,20 @@ describe('voting and scoring', () => {
     expect((await g.scores())[a!]).toBe(5000)
   })
 
-  it('lets the host move on only once every card is shown, and ends after the last round', async () => {
+  it('lets only the host move on, and ends after the last round', async () => {
     const g = await startGame(3, 5)
     const [a, b, c] = g.users
     for (let round = 1; round <= 5; round++) {
       for (const [i, u] of g.users.entries()) await g.write(u, ['Dachs', 'Biber', 'Igel'][i]!)
       const real = await g.cardOf('Wombat')
       for (const u of [a!, b!, c!]) await g.vote(u, real)
-      await expect(g.next()).rejects.toThrow('wrong_phase')
-      await g.reveal()
-      await expect(t.call(b!, 'flunker_reveal', g.roomId, await g.step(), 1)).rejects.toThrow(
-        'not_host',
-      )
-      await g.revealAll()
+      await expect(g.next(b!)).rejects.toThrow('not_host')
       await g.next()
     }
     expect((await g.state()).phase).toBe('game_over')
     const room = (await t.db.query<any>('select status from rooms where id = $1', [g.roomId]))
       .rows[0]
     expect(room.status).toBe('finished')
-  })
-
-  it('ignores a double tap on the reveal', async () => {
-    const g = await toVoting(3)
-    for (const u of g.users) {
-      const own = ((await g.state()).cards as any[]).findIndex(
-        (x) => !x.authors.some((au: any) => au.id === u),
-      )
-      await g.vote(u, own)
-    }
-    const s = await g.state()
-    await t.call(g.host, 'flunker_reveal', g.roomId, s.step, 0)
-    await expect(t.call(g.host, 'flunker_reveal', g.roomId, s.step, 0)).rejects.toThrow(
-      'wrong_phase',
-    )
   })
 
   it('swaps a bad question for a new one in the same round', async () => {
@@ -346,7 +306,6 @@ describe('leaving', () => {
     await g.vote(c!, real)
     await t.call(d!, 'leave_room', g.roomId)
     expect((await g.state()).phase).toBe('reveal')
-    await g.revealAll()
     const sc = await g.scores()
     expect(sc[d!]).toBeUndefined()
   })

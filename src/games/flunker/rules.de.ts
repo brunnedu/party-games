@@ -13,7 +13,7 @@ export const rules: Rules = {
     },
     {
       title: 'Auflösen',
-      text: 'Der Host deckt die Antworten nacheinander auf: wer sie geschrieben hat und wer darauf hereingefallen ist.',
+      text: 'Dann seht ihr die richtige Antwort, wer die falschen geschrieben hat und wer darauf hereingefallen ist.',
     },
   ],
   sections: [
