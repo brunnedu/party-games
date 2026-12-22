@@ -189,6 +189,9 @@ export const t = {
     quizbrett_invalid_config: 'Diese Config hat nicht das richtige Format.',
     quizbrett_not_ready:
       'Es braucht Fragen, mindestens ein Handy pro Team und einen Bildschirm oder eine Spielleitung.',
+    flunker_too_close: 'Zu nah dran, versuch was anderes.',
+    flunker_invalid_fake: 'Schreib eine Antwort mit höchstens 40 Zeichen.',
+    flunker_own_card: 'Für deine eigene Antwort kannst du nicht stimmen.',
     unknown: 'Etwas ist schiefgelaufen. Prüfe deine Verbindung und versuche es nochmal.',
   },
 }

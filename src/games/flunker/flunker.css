@@ -1,0 +1,134 @@
+/* Two classes, to win over ".tabs" regardless of stylesheet order. */
+.tabs.flunker-counts {
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.flunker-question {
+  font-family: var(--font-hand);
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.flunker-blank {
+  display: inline-block;
+  width: 3.5em;
+  margin: 0 0.15em;
+  border-bottom: 3px solid var(--text);
+  vertical-align: baseline;
+}
+
+.flunker-timer {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.flunker-timer.over {
+  width: 100%;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  background: var(--warn-bg);
+  color: var(--text);
+  font-weight: 700;
+  text-align: center;
+}
+
+.flunker-own {
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.flunker-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flunker-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.flunker-card-text {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.flunker-card.selected {
+  border-color: var(--accent);
+  background: var(--warn-bg);
+}
+
+.flunker-card.mine {
+  border-style: dashed;
+  cursor: default;
+  opacity: 0.7;
+}
+
+.flunker-revealed {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius);
+  animation: pop-in 0.35s ease-out;
+}
+
+.flunker-revealed.real {
+  border-color: var(--good);
+  border-width: 3px;
+}
+
+.flunker-revealed.house {
+  border-style: dashed;
+}
+
+.flunker-revealed.mine .flunker-card-text::after {
+  content: ' ★';
+}
+
+.flunker-voters {
+  font-weight: 700;
+}
+
+.flunker-gain {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.flunker-change {
+  color: var(--good);
+}
+
+.flunker-award,
+.flunker-past {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
